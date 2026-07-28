@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "customore:font/downed.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "0123456789:hms DOWNED"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "customore:block/reinforce_runestone",
+    "top": "customore:block/reinforce_runestone",
+    "side": "customore:block/reinforce_runestone"
+  }
+}

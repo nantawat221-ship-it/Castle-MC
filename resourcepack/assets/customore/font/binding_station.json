@@ -1,0 +1,22 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "customore:gui/binding_station.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": ["\uE100"]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\uE101": -1,
+        "\uE108": -8,
+        "\uE110": -16,
+        "\uE120": -32,
+        "\uE140": -64,
+        "\uE180": -128
+      }
+    }
+  ]
+}

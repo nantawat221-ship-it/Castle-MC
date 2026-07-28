@@ -1,0 +1,83 @@
+{
+  "customGroups": [
+    {
+      "name": "whimscape_lanterns",
+      "items": [
+        "minecraft:lantern",
+        "minecraft:soul_lantern",
+        "minecraft:copper_lantern"
+      ]
+    }
+  ],
+
+  "item": {
+    "whimscape_lanterns": {
+      "kind": "LANTERN",
+      "armKind": "LANTERN",
+      "physics": [
+        {
+          "name": "FULL_PENDULUM",
+          "limitDeg": 55.0,
+          "force": 0.1,
+          "speed": 1.0,
+          "cameraSens": 0.25,
+          "gravity": 25.0
+        }
+      ],
+      "transforms": {
+        "right": {
+          "scale": 1.01,
+          "offX": -0.030303001,
+          "offY": -0.0795455,
+          "offZ": 0.030303001,
+          "rotX": 0.0,
+          "rotY": 105.0,
+          "rotZ": -90.0,
+          "pivotX": -0.14962119,
+          "pivotY": 0.049242377,
+          "pivotZ": -0.10037881,
+          "physics": "FULL_PENDULUM"
+        },
+        "left": {
+          "scale": 1.01,
+          "offX": 0.030303001,
+          "offY": -0.0795455,
+          "offZ": 0.030303001,
+          "rotX": 0.0,
+          "rotY": -105.0,
+          "rotZ": 90.0,
+          "pivotX": 0.14962119,
+          "pivotY": 0.049242377,
+          "pivotZ": -0.10037881,
+          "physics": "FULL_PENDULUM"
+        }
+      },
+      "armTransforms": {
+        "right": {
+          "scale": 1.0,
+          "offX": 0.0,
+          "offY": -0.14396882,
+          "offZ": -0.100000024,
+          "rotX": -23.463028,
+          "rotY": -99.80545,
+          "rotZ": -1.0,
+          "pivotX": 0.0,
+          "pivotY": 0.0,
+          "pivotZ": 0.0
+        },
+        "left": {
+          "scale": 1.0,
+          "offX": 0.0,
+          "offY": -0.14396882,
+          "offZ": -0.100000024,
+          "rotX": -23.463028,
+          "rotY": 99.80545,
+          "rotZ": 1.0,
+          "pivotX": 0.0,
+          "pivotY": 0.0,
+          "pivotZ": 0.0
+        }
+      }
+    }
+  }
+}

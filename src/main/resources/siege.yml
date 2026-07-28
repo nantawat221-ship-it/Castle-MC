@@ -1,0 +1,834 @@
+# =============================================================================
+# Medieval Fantasy Siege — how defense works
+# =============================================================================
+# 1. Place a Castle Core under open sky (3×3) to claim a square. A tier-colored
+#    glow-stick BlockDisplay column rises from the custom core. Members build
+#    freely inside (except they cannot roof over the core's 3×3 sky shaft).
+# 2. Outsiders cannot break Protected blocks with normal tools.
+# 3. Siege weapons damage Protected blocks:
+#      Boomstick (throw AoE), Sledge / Acid (melee), Blast Charge (click AoE),
+#      Battering Ram (3x3x1 front plane smash), Large Battering Ram (3×5 QTE swing, radius-3 hemisphere),
+#      Flame Drill (1x1 tunnel, 2 HP fast ticks),
+#      Sapper Charge (floor plant → dig timer hologram → under-wall boom),
+#      Siege Catapult (plant → load T1–T5 explosive → Angry Birds aim → lob),
+#      Siege Ladder (wall plant → temporary climbable column),
+#      Gate Brace (member sneak+hold RMB 4s from inside → brace HP; 60s CD after break)
+# 4. First Protected-block damage by a non-member starts the RAID (hologram + alerts).
+#    Raid ends after 5 min with no block/core damage (unless the core is DOWNED).
+# 5. Reach the Castle Core and dig it with a Core Breaker → core goes DOWNED (not decayed).
+#    While DOWNED (10 min), claim chests unlock for looting but cannot be broken.
+#    Outside of a raid, non-members can use chests/furnaces, but doors / buttons /
+#    trapdoors / gates / levers / plates stay sealed until the core is DOWNED.
+#    During an active raid (before DOWNED), containers are sealed for outsiders.
+#    Core glows during RAID/DOWNED; chests glow only while DOWNED.
+# 6. Protection = 12 custom reinforce_* blocks (OreTracker ids), soft = everything else.
+#    Openings (doors/trapdoors/gates/pistons) and transparent (glass/etc.) keep
+#    configured HP in claims + added HP from adjacent Protected frame blocks (+25% each).
+#    Transparent use the same frame rules at half HP. Beds stay member-only.
+# 7. Soft claim / wilderness HP = min(100, max(5, round(hardness * 10))).
+#    Custom ores/blocks use OreDefinition.hardness. Offline soft = 2x online.
+#    Obsidian is breakable soft (capped 100). Reinforce keeps Protection tier HP.
+# 8. Wilderness (outside claims): all soft breakables use the hardness formula
+#    (doors/glass included — openings tiers apply only inside claims).
+
+wilderness:
+  min-hp: 5
+  max-hp: 100
+  hardness-scale: 10
+
+core:
+  max-members: 4
+  offline-buffer-seconds: 900
+  deconstruct-safe-seconds: 1800
+  # Raid ends / move+deconstruct unlock after this long with no block or core damage
+  raid-idle-seconds: 300
+  crystal-consume-seconds: 900
+  perimeter-display-seconds: 10
+  # Outsiders must dig the core this long to down it (unlocks chests temporarily)
+  # Overridden as base time by core-breaker.base-mine-seconds when set
+  mine-seconds: 10
+  # How long the core stays DOWNED (chests unlocked & unbreakable for raiders)
+  downed-seconds: 600
+  light-level: 4
+  # Core must sit under a clear vertical shaft to the sky (blocks roofs / bunkers).
+  # radius 1 = 3×3 columns centered on the core (from core Y+1 to world top).
+  open-sky:
+    required: true
+    radius: 1
+  # Sky marker above the Castle Core.
+  # style: display = tall BlockDisplay laser column
+  #        particles = dust column
+  #        client = legacy fake beacon packets
+  beacon:
+    enabled: true
+    style: display
+    period-ticks: 2
+    display-spin-degrees: 1.5
+    # Thin laser thickness (block widths). Height stretches to world max when enabled.
+    display-scale-xz: 0.12
+    display-scale-y: 128
+    display-to-max-height: true
+    height: 64
+    step: 0.45
+    particle-size: 1.15
+    downed-color: "FF3030"
+    tier-colors:
+      1: "FFFFFF"
+      2: "FFD84A"
+      3: "5CFF6A"
+      4: "4AC4FF"
+      5: "E050FF"
+  block:
+    instrument: CUSTOM_HEAD
+    note: 12
+    tier-notes:
+      1: 12
+      2: 13
+      3: 14
+      4: 15
+      5: 16
+    decayed-tier-notes:
+      1: 17
+      2: 18
+      3: 19
+      4: 20
+      5: 21
+  item:
+    material: HEART_OF_THE_SEA
+    custom-model-data: 5001
+    display-name: "&6Castle Core"
+  storage:
+    inventory-size: 9
+
+# Core Breaker: pickaxe used to down Castle Cores.
+# Core dig time: T1=10s … T5=20s (linear).
+# Breaker speed: T1=100% … T5=200% (higher = faster → shorter dig).
+# Dig time = coreSeconds / (speedPercent / 100)
+core-breaker:
+  core-mine-seconds:
+    1: 10
+    2: 12.5
+    3: 15
+    4: 17.5
+    5: 20
+  tiers:
+    1:
+      material: PAPER
+      custom-model-data: 5121
+      display-name: "&7Core Breaker I"
+      speed-percent: 100
+    2:
+      material: PAPER
+      custom-model-data: 5122
+      display-name: "&fCore Breaker II"
+      speed-percent: 125
+    3:
+      material: PAPER
+      custom-model-data: 5123
+      display-name: "&bCore Breaker III"
+      speed-percent: 150
+    4:
+      material: PAPER
+      custom-model-data: 5124
+      display-name: "&dCore Breaker IV"
+      speed-percent: 175
+    5:
+      material: PAPER
+      custom-model-data: 5125
+      display-name: "&6Core Breaker V"
+      speed-percent: 200
+
+# Runic fuel ladder (was mana-*). Old keys mana-crystal / mana-gem / … still load as fallback.
+# Ritual crafts (no 8/9× compression — always 1× previous rune + mats):
+# shard ← 1 amethyst+1 lapis+1 nugget (entry only); seal ← 3 gold+1 shard+paper;
+# glyph ← 1 diamond+2 obs+1 seal+1 echo; elder ← 1 echo+2 scrap+1 glyph+1 diamond.
+# Binding / crafts consume 1 stack unit per use (no durability).
+rune-shard:
+  material: AMETHYST_SHARD
+  custom-model-data: 5005
+  display-name: "&bRune Shard"
+  minutes-per-crystal: 15
+  # Repair wand sneak/craft recharge
+  wand-charge: 25
+
+rune-seal:
+  material: AMETHYST_SHARD
+  custom-model-data: 5009
+  display-name: "&bRune Seal"
+  wand-charge: 250
+
+rune-glyph:
+  material: AMETHYST_SHARD
+  custom-model-data: 5010
+  display-name: "&3Rune Glyph"
+  wand-charge: 2500
+
+elder-rune:
+  material: AMETHYST_SHARD
+  custom-model-data: 5011
+  display-name: "&9Elder Rune"
+  wand-charge: 12500
+
+radius:
+  tier1:
+    1: 10
+    2: 12
+    3: 14
+    4: 16
+  tier2:
+    1: 20
+    2: 24
+    3: 28
+    4: 32
+  tier3:
+    1: 30
+    2: 36
+    3: 42
+    4: 48
+  tier4:
+    1: 40
+    2: 48
+    3: 56
+    4: 64
+  tier5:
+    1: 50
+    2: 60
+    3: 70
+    4: 80
+
+upgrades:
+  # Cost to upgrade TO this tier (runic fuel)
+  2: { item: rune_seal, amount: 8 }
+  3: { item: rune_glyph, amount: 4 }
+  4: { item: elder_rune, amount: 2 }
+  5: { item: elder_rune, amount: 1 }
+
+progression:
+  enabled: true
+  default-locale: en
+  gates:
+    band.early: { min-rune: rune_shard, min-core-tier: 1 }
+    band.mid: { min-rune: rune_seal, min-core-tier: 2 }
+    band.late: { min-rune: rune_glyph, min-core-tier: 3 }
+    band.end: { min-rune: elder_rune, min-core-tier: 4 }
+    boomstick: { min-rune: rune_shard, min-core-tier: 1 }
+    acid: { min-rune: rune_shard, min-core-tier: 1 }
+    sledge: { min-rune: rune_shard, min-core-tier: 1 }
+    explosive: { min-rune: rune_shard, min-core-tier: 1 }
+    siege_ladder: { min-rune: rune_shard, min-core-tier: 1 }
+    castle_gate: { min-rune: rune_shard, min-core-tier: 1 }
+    gate_brace: { min-rune: rune_seal, min-core-tier: 2 }
+    boiling_oil: { min-rune: rune_shard, min-core-tier: 1 }
+    binding_table: { min-rune: rune_shard, min-core-tier: 1 }
+    battering_ram: { min-rune: rune_shard, min-core-tier: 1 }
+    flame_drill: { min-rune: rune_seal, min-core-tier: 2 }
+    sapper_charge: { min-rune: rune_seal, min-core-tier: 2 }
+    catapult: { min-rune: rune_seal, min-core-tier: 2 }
+    catapult_explosive_1: { min-rune: rune_shard, min-core-tier: 1 }
+    catapult_explosive_2: { min-rune: rune_shard, min-core-tier: 1 }
+    catapult_explosive_3: { min-rune: rune_seal, min-core-tier: 2 }
+    catapult_explosive_4: { min-rune: rune_glyph, min-core-tier: 3 }
+    catapult_explosive_5: { min-rune: elder_rune, min-core-tier: 4 }
+    large_battering_ram: { min-rune: rune_glyph, min-core-tier: 3 }
+    repair_wand_1: { min-rune: rune_shard, min-core-tier: 1 }
+    repair_wand_2: { min-rune: rune_shard, min-core-tier: 1 }
+    repair_wand_3: { min-rune: rune_seal, min-core-tier: 2 }
+    repair_wand_4: { min-rune: rune_glyph, min-core-tier: 3 }
+    repair_wand_5: { min-rune: elder_rune, min-core-tier: 4 }
+    core_breaker_1: { min-rune: rune_shard, min-core-tier: 1 }
+    core_breaker_2: { min-rune: rune_shard, min-core-tier: 1 }
+    core_breaker_3: { min-rune: rune_seal, min-core-tier: 2 }
+    core_breaker_4: { min-rune: rune_glyph, min-core-tier: 3 }
+    core_breaker_5: { min-rune: elder_rune, min-core-tier: 4 }
+    raid_flag_1: { min-rune: rune_shard, min-core-tier: 1 }
+    raid_flag_2: { min-rune: rune_seal, min-core-tier: 2 }
+    raid_flag_3: { min-rune: rune_glyph, min-core-tier: 3 }
+    raid_flag_4: { min-rune: elder_rune, min-core-tier: 4 }
+    raid_flag_5: { min-rune: elder_rune, min-core-tier: 4 }
+  loot:
+    downed:
+      1: { item: rune_shard, amount: 1 }
+      2: { item: rune_seal, amount: 1 }
+      3: { item: rune_glyph, amount: 1 }
+      4: { item: elder_rune, amount: 1 }
+      5: { item: elder_rune, amount: 2 }
+  supply:
+    max: 100
+    regen-per-second: 1
+    pickup-refund-percent: 50
+    costs:
+      boomstick: 2
+      acid: 2
+      sledge: 2
+      explosive: 5
+      siege_ladder: 8
+      battering_ram: 12
+      large_battering_ram: 25
+      castle_gate: 10
+      gate_brace: 10
+      boiling_oil: 10
+      binding_table: 10
+      flame_drill: 15
+      sapper_charge: 18
+      catapult: 20
+      catapult_explosive_1: 4
+      catapult_explosive_2: 6
+      catapult_explosive_3: 8
+      catapult_explosive_4: 10
+      catapult_explosive_5: 12
+      raid_flag_1: 15
+      raid_flag_2: 20
+      raid_flag_3: 25
+      raid_flag_4: 30
+      raid_flag_5: 35
+  raid:
+    declare-warmup-seconds: 900
+    max-seconds-online: 2700
+    max-seconds-offline: 900
+    idle-seconds-online: 300
+    idle-seconds-offline: 120
+    offline-hp-multiplier: 3
+    rebuild-cooldown-seconds: 7200
+    downed-seconds-by-tier: { 1: 240, 2: 360, 3: 480, 4: 600, 5: 720 }
+    flag:
+      operate-range: 6
+      vanilla-fist-damage: 1
+      vanilla-damage-by-band:
+        early: 1
+        mid: 2
+        late: 4
+        end: 6
+      hp-per-online-defender: 0.25
+      max-defenders: 4
+      hp-recount-on-active: false
+      1: { min-rune: rune_shard, min-core-tier: 1, hp: 200 }
+      2: { min-rune: rune_seal, min-core-tier: 2, hp: 500 }
+      3: { min-rune: rune_glyph, min-core-tier: 3, hp: 1200 }
+      4: { min-rune: elder_rune, min-core-tier: 4, hp: 2500 }
+      5: { min-rune: elder_rune, min-core-tier: 4, hp: 5000 }
+
+siege-items:
+  boomstick:
+    material: PAPER
+    custom-model-data: 5002
+    display-name: "&cBoomstick"
+  sledge:
+    material: IRON_AXE
+    custom-model-data: 5003
+    display-name: "&7Iron Sledge Mallet"
+  acid:
+    material: HONEY_BOTTLE
+    custom-model-data: 5004
+    display-name: "&aAlchemical Acid Vial"
+  explosive:
+    material: FIRE_CHARGE
+    custom-model-data: 5006
+    display-name: "&6Siege Blast Charge"
+  battering_ram:
+    material: PAPER
+    custom-model-data: 5007
+    display-name: "&6Battering Ram"
+  large_battering_ram:
+    material: PAPER
+    custom-model-data: 5032
+    display-name: "&6Large Battering Ram"
+  flame_drill:
+    material: PAPER
+    custom-model-data: 5012
+    display-name: "&6Flame Drill"
+  sapper_charge:
+    material: PAPER
+    custom-model-data: 5013
+    display-name: "&6Sapper Charge"
+  catapult:
+    material: PAPER
+    custom-model-data: 5014
+    display-name: "&6Siege Catapult"
+  siege_ladder:
+    material: PAPER
+    custom-model-data: 5022
+    display-name: "&6Siege Ladder"
+  castle_gate:
+    material: PAPER
+    custom-model-data: 5036
+    display-name: "&6Castle Gate"
+  gate_brace:
+    material: PAPER
+    custom-model-data: 5048
+    display-name: "&eGate Brace"
+  boiling_oil:
+    material: PAPER
+    custom-model-data: 5053
+    display-name: "&6Boiling Oil"
+  binding_table:
+    material: PAPER
+    custom-model-data: 5054
+    display-name: "&bBinding Mark Station"
+  repair_wand:
+    material: PAPER
+    custom-model-data: 5008
+    display-name: "&bRepair Magic Wand"
+
+# Binding Mark Station: claim furniture — select reinforce tier, mark + 3x3 bind
+binding_table:
+  enabled: true
+  consume-on-place: true
+  max-per-claim: 3
+  plant-cooldown-millis: 500
+  planted-custom-model-data: 5054
+
+# Boiling Oil: placeable cauldron — hold RMB to tip → pour → return
+boiling_oil:
+  hold-millis: 1500
+  hold-timeout-millis: 900
+  cooldown-millis: 12000
+  plant-cooldown-millis: 1000
+  consume-on-place: true
+  max-per-player: 2
+  planted-custom-model-data: 5053
+  # Tip / pour / return animation (ticks)
+  tip-ticks: 12
+  pour-ticks: 40
+  return-ticks: 14
+  tip-angle-degrees: 72
+  # Cone below the pour lip
+  radius: 3.0
+  range-down: 6.0
+  pulse-count: 5
+  pulse-interval-ticks: 8
+  damage-per-pulse: 3.0
+  fire-ticks: 40
+  slow-amplifier: 1
+  slow-ticks: 40
+  min-pitch: 0
+  consume-on-use: false
+
+# Shared charge pool for Battering Ram + Flame Drill (leftovers refill either tool)
+siege_charges:
+  max: 200
+  # One ram smash spends this many shared charges (200/40 = 5 smashes)
+  ram-cost-per-smash: 40
+
+# Flame Drill: plant on claim wall — 2 HP / fast tick from shared siege charges
+flame_drill:
+  damage: 4
+  interval-millis: 100
+  max-damage: 200
+  consume-on-place: true
+
+# Sapper Charge: plant on claim floor near Protected wall — dig timer then boom
+# wall-seek-range = square Chebyshev radius (diagonals OK), e.g. 4 → 9x9 footprint
+sapper_charge:
+  dig-seconds: 5
+  radius: 4
+  damage-per-blast: 160
+  consume-on-place: true
+  cooldown-millis: 1000
+  wall-seek-range: 4
+
+# Siege Ladder: right-click wall face or floor in front of wall
+# Lean uses Polybius geometry (~60° from ground: base ≈ height/√3)
+# Tiers share height/max-out; HP + duration vary. Members kick at tip (hold interact) 5s.
+siege_ladder:
+  height: 10
+  # Fallback duration if a tier omits duration-seconds
+  duration-seconds: 90
+  consume-on-place: true
+  cooldown-millis: 1000
+  # How many Siege Ladders one player may have planted at once
+  max-per-player: 3
+  # Claim members: hold right-click on the ladder tip (wall top) to kick it down
+  kick-channel-millis: 5000
+  default-tier: wood
+  tiers:
+    wood:
+      display-name: "&6Wooden Siege Ladder"
+      custom-model-data: 5022
+      hp: 40
+      duration-seconds: 60
+      glow: "B48C46"
+    iron:
+      display-name: "&fIron Siege Ladder"
+      custom-model-data: 5022
+      hp: 120
+      duration-seconds: 90
+      glow: "A0A0AA"
+    steel:
+      display-name: "&bSteel Siege Ladder"
+      custom-model-data: 5022
+      hp: 280
+      duration-seconds: 120
+      glow: "6496C8"
+    netherite:
+      display-name: "&8Netherite Siege Ladder"
+      custom-model-data: 5022
+      hp: 600
+      duration-seconds: 150
+      glow: "3C2828"
+
+# Siege Catapult: plant on claim floor, load T1–T5 explosive, hold-aim (Angry Birds), lob
+catapult:
+  consume-on-place: true
+  throw-ticks: 8
+  reload-millis: 3000
+  aim-min-ticks: 5
+  aim-max-ticks: 40
+  pitch-power-weight: 0.35
+  operate-range: 6
+  # Auto-despawn if owner is offline or out of operate-range this long (0 = disabled). No item refund.
+  abandon-despawn-millis: 300000
+  throw-speed-min: 0.74
+  throw-speed-max: 1.82
+  arc-boost: 0.28
+  max-range-blocks: 76
+  preview-dots: 24
+  cooldown-millis: 500
+  # Legacy hand-plant settings (disabled — explosives are catapult ammo only)
+  explosive-throw:
+    # Fuse length (ticks) after Flint and Steel primes the charge
+    fuse-ticks: 20
+    cooldown-millis: 2000
+    throw-speed: 0.38
+    consume: true
+  explosives:
+    1:
+      custom-model-data: 5015
+      damage: 35
+      radius: 2
+      display-name: "&7Catapult Explosive I"
+    2:
+      custom-model-data: 5016
+      damage: 55
+      radius: 2
+      display-name: "&fCatapult Explosive II"
+    3:
+      custom-model-data: 5017
+      damage: 110
+      radius: 2
+      display-name: "&bCatapult Explosive III"
+    4:
+      custom-model-data: 5018
+      damage: 200
+      radius: 3
+      display-name: "&dCatapult Explosive IV"
+    5:
+      custom-model-data: 5019
+      damage: 350
+      radius: 3
+      display-name: "&6Catapult Explosive V"
+
+# Boomstick: potion-arc throw → sticks → Flint and Steel → fuse → fiery sphere blast
+boomstick:
+  # Fuse length (ticks) after Flint and Steel primes the charge
+  fuse-ticks: 20
+  radius: 2
+  damage-per-blast: 6
+  throw-speed: 0.55
+  consume: true
+  cooldown-millis: 1000
+
+# Battering Ram: consumable — stick to a face, auto-smash until charges run out
+battering_ram:
+  damage: 40
+  # Delay between auto-smashes while stuck
+  cooldown-millis: 2000
+  plane-size: 3
+  plane-depth: 1
+  max-uses: 5
+
+# Large Battering Ram: deployable slung-log engine (2.5×4.5 visual, 3×5 footprint)
+# Continuous-F QTE wind-up, twin-chain pendulum swing, unlimited swings
+large_battering_ram:
+  consume-on-place: true
+  width: 3
+  length: 5
+  height: 3
+  operate-range: 4
+  # Forward hemisphere: full damage at impact center, decreasing toward its edge.
+  damage: 220
+  impact-radius: 3
+  qte-complete-millis: 2000
+  qte-idle-millis: 400
+  qte-press-progress-millis: 200
+  post-slam-cooldown-millis: 800
+  abandon-despawn-millis: 300000
+  plant-cooldown-millis: 1000
+
+# Castle gate: placeable double door sized to the framed opening (min–max).
+castle_gate:
+  min-width: 3
+  min-height: 4
+  max-width: 7
+  max-height: 8
+  # Legacy keys (unused for sizing; gate matches the measured hollow).
+  planted-width: 3
+  planted-height: 4
+  require-odd-width: true
+  open-ticks: 8
+  open-overshoot-degrees: 6
+  open-settle-ticks: 4
+  require-claim: true
+  consume-on-place: true
+  allow-arched-top: true  # arched lintels OK; uses arched door models to fill under the curve
+  fallback-hp: 25
+  fallback-offline-hp: 50
+  ram-damage-multiplier: 1.15
+  plant-cooldown-millis: 1000
+  # Member: sneak + hold right-click 4s from INSIDE closed gate.
+  brace:
+    # Brace pool = this fraction of the gate's current max HP (min 1).
+    hp-percent: 0.20
+    # Extra multiplier on ram damage while braceHp > 0 (stacks with ram-damage-multiplier).
+    ram-damage-multiplier: 1.0
+    consume-on-apply: true
+    hold-millis: 4000
+    # After brace shatters, this gate cannot be re-braced until cooldown ends.
+    break-cooldown-millis: 60000
+    # How long between RMB pulses before the hold channel cancels.
+    hold-timeout-millis: 1000
+
+# Repair Magic Wand: member tool — restore Protected HP in a sphere + castle gates.
+# Charge cost = HP restored (1 charge = 1 HP). Locked while claim raid is active.
+# Recharge: rune shard / seal / glyph / elder rune — see rune-* sections.
+repair_wand:
+  charge-per-crystal: 25
+  radius: 2
+  cooldown-millis: 400
+  tiers:
+    1:
+      max-charges: 1000
+      material: PAPER
+      custom-model-data: 5008
+      display-name: "&bRepair Wand I"
+    2:
+      max-charges: 2500
+      material: PAPER
+      custom-model-data: 5008
+      display-name: "&3Repair Wand II"
+    3:
+      max-charges: 5000
+      material: PAPER
+      custom-model-data: 5008
+      display-name: "&9Repair Wand III"
+    4:
+      max-charges: 10000
+      material: PAPER
+      custom-model-data: 5008
+      display-name: "&dRepair Wand IV"
+    5:
+      max-charges: 20000
+      material: PAPER
+      custom-model-data: 5008
+      display-name: "&6Repair Wand V"
+
+explosives:
+  radius: 1
+  consume: true
+  # Hits applied to each soft block in the blast radius
+  damage-per-blast: 1
+
+defense:
+  # 12 custom reinforce blocks (OreTracker ids). Group I–IV = runic craft center.
+  protection:
+    required-tool: SLEDGE
+    # HP scales smoothly from 50 at tier 1 to 20,000 at tier 12.
+    # Bind at Binding Mark Station: 8× base ring + 1× heart block + mark slot.
+    # Pattern BBB / BHB / BBB. Mark: shard → seal → glyph → elder.
+    tiers:
+      1:
+        block-id: reinforce_plank
+        display-name: "Reinforce Timber"
+        group: 1
+        hp: 80
+        offline-hp: 160
+        craft-base: OAK_PLANKS
+        craft-secondary: OAK_LOG
+        craft-mana: rune_shard
+      2:
+        block-id: reinforce_wood
+        display-name: "Reinforce Timber Frame"
+        group: 1
+        hp: 140
+        offline-hp: 280
+        craft-base: OAK_LOG
+        craft-secondary: STRIPPED_OAK_LOG
+        craft-mana: rune_shard
+      3:
+        block-id: reinforce_cobble
+        display-name: "Reinforce Cobble Masonry"
+        group: 1
+        hp: 220
+        offline-hp: 440
+        craft-base: COBBLESTONE
+        craft-secondary: STONE
+        craft-mana: rune_shard
+      4:
+        block-id: reinforce_brick
+        display-name: "Reinforce Stone Brick"
+        group: 2
+        hp: 320
+        offline-hp: 640
+        craft-base: STONE_BRICKS
+        craft-secondary: BRICKS
+        craft-mana: rune_shard
+      5:
+        block-id: reinforce_iron
+        display-name: "Reinforce Ironbound"
+        group: 2
+        # 8 iron ingots + 1 iron block heart + mark
+        hp: 600
+        offline-hp: 1200
+        craft-base: IRON_INGOT
+        craft-secondary: IRON_BLOCK
+        craft-mana: rune_seal
+      6:
+        block-id: reinforce_hell_stone
+        display-name: "Reinforce Hellstone Keep"
+        group: 3
+        # 8 hell stone + 1 magma block
+        hp: 1000
+        offline-hp: 2000
+        craft-base: hell_stone
+        craft-secondary: MAGMA_BLOCK
+        craft-mana: rune_seal
+      7:
+        block-id: reinforce_emerald
+        display-name: "Reinforce Emerald Inlay"
+        group: 3
+        # 8 emerald + 1 gold block
+        hp: 1600
+        offline-hp: 3200
+        craft-base: EMERALD
+        craft-secondary: GOLD_BLOCK
+        craft-mana: rune_seal
+      8:
+        block-id: reinforce_diamond
+        display-name: "Reinforce Diamondseal"
+        group: 3
+        # 8 diamond + 1 obsidian
+        hp: 2800
+        offline-hp: 5600
+        craft-base: DIAMOND
+        craft-secondary: OBSIDIAN
+        craft-mana: rune_glyph
+      9:
+        block-id: reinforce_netherite
+        display-name: "Reinforce Netherbound"
+        group: 4
+        # 8 netherite ingot + 1 netherite block
+        hp: 5000
+        offline-hp: 10000
+        craft-base: NETHERITE_INGOT
+        craft-secondary: NETHERITE_BLOCK
+        craft-mana: rune_glyph
+      10:
+        block-id: reinforce_mythril
+        display-name: "Reinforce Mythril Keep"
+        group: 4
+        hp: 9000
+        offline-hp: 18000
+        craft-base: polished_mythril
+        craft-secondary: crystal_block
+        craft-mana: elder_rune
+      11:
+        enabled: false
+        block-id: reinforce_runestone
+        display-name: "Reinforce Runestone"
+        group: 4
+        hp: 12000
+        offline-hp: 24000
+        craft-base: crystal_block
+        craft-secondary: AMETHYST_BLOCK
+        craft-mana: elder_rune
+      12:
+        enabled: false
+        block-id: reinforce_voidstone
+        display-name: "Reinforce Voidstone"
+        group: 4
+        hp: 20000
+        offline-hp: 40000
+        craft-base: END_STONE
+        craft-secondary: PURPUR_BLOCK
+        craft-mana: elder_rune
+
+  # Opening base HP only; frame bonus (+25% adjacent Protected) applied in code.
+  openings:
+    wood:
+      hp: 5
+      offline-hp: 10
+    copper:
+      hp: 15
+      offline-hp: 30
+    iron:
+      hp: 25
+      offline-hp: 50
+    piston:
+      hp: 15
+      offline-hp: 30
+    sticky_piston:
+      hp: 25
+      offline-hp: 50
+
+  # Soft = anything not protection / openings / transparent override.
+  # Combat HP for soft uses hardness formula (wilderness.min/max-hp + scale);
+  # tier hp values below are catalog/guide defaults only. Glass listed here seeds
+  # transparent claim HP, then registerSeeThroughBlocks reclassifies as transparent.
+  soft:
+    default-tier: 1
+    tiers:
+      1:
+        hp: 10
+        offline-hp: 20
+      2:
+        hp: 10
+        offline-hp: 20
+        materials:
+          - DIRT
+          - GRASS_BLOCK
+          - COARSE_DIRT
+          - ROOTED_DIRT
+          - MUD
+          - SAND
+          - RED_SAND
+          - GRAVEL
+      3:
+        hp: 10
+        offline-hp: 20
+        materials:
+          - COBBLESTONE
+          - STONE
+          - ANDESITE
+          - DIORITE
+          - GRANITE
+          - DEEPSLATE
+          - TUFF
+      4:
+        hp: 10
+        offline-hp: 20
+        materials:
+          - BRICKS
+          - MUD_BRICKS
+          - PACKED_MUD
+          - TERRACOTTA
+      5:
+        hp: 10
+        offline-hp: 20
+        materials:
+          - GLASS
+          - TINTED_GLASS
+          - WHITE_STAINED_GLASS
+          - ORANGE_STAINED_GLASS
+          - MAGENTA_STAINED_GLASS
+          - LIGHT_BLUE_STAINED_GLASS
+          - YELLOW_STAINED_GLASS
+          - LIME_STAINED_GLASS
+          - PINK_STAINED_GLASS
+          - GRAY_STAINED_GLASS
+          - LIGHT_GRAY_STAINED_GLASS
+          - CYAN_STAINED_GLASS
+          - PURPLE_STAINED_GLASS
+          - BLUE_STAINED_GLASS
+          - BROWN_STAINED_GLASS
+          - GREEN_STAINED_GLASS
+          - RED_STAINED_GLASS
+          - BLACK_STAINED_GLASS

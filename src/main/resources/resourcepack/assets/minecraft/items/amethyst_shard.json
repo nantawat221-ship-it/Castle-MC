@@ -1,0 +1,40 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "entries": [
+      {
+        "threshold": 5005,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/rune_shard"
+        }
+      },
+      {
+        "threshold": 5009,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/rune_seal"
+        }
+      },
+      {
+        "threshold": 5010,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/rune_glyph"
+        }
+      },
+      {
+        "threshold": 5011,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/elder_rune"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/amethyst_shard"
+    }
+  }
+}

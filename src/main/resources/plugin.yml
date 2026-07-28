@@ -1,0 +1,56 @@
+name: CustomOrePlugin
+version: '${project.version}'
+main: com.customore.CustomOrePlugin
+api-version: '1.21'
+author: CustomOre
+description: Create and generate custom ores with custom drops
+depend:
+  - packetevents
+softdepend:
+  - WorldEdit
+  - FastAsyncWorldEdit
+commands:
+  csi:
+    description: Manage custom ores, blocks, and siege systems
+    usage: /csi <give|reload|list|pack|siege|testworld> [args]
+    aliases: [customore, core, ore]
+  siege:
+    description: Open Siege help and guide
+    usage: /siege
+  ally:
+    description: Invite a player to your Castle Core
+    usage: /ally <player>
+  join:
+    description: Accept a Castle Core invite
+    usage: /join
+  leavekeep:
+    description: Leave your Castle Core
+    usage: /leavekeep
+  supply:
+    description: Show Siege Supply
+    usage: /supply
+  alphakit:
+    description: Give the alpha siege starter kit
+    usage: /alphakit [player]
+    permission: customore.admin
+  raidinfo:
+    description: Show the raid state for your current claim
+    usage: /raidinfo
+  lang:
+    description: Set your Siege language
+    usage: /lang <en|th>
+permissions:
+  customore.admin:
+    description: Full access including reload
+    default: op
+    children:
+      customore.give: true
+  customore.give:
+    description: Give yourself custom ores/drops
+    default: true
+  customore.mine:
+    description: Allows mining custom ores for drops
+    default: true
+  customore.siege:
+    description: Use siege gameplay commands
+    default: true

@@ -1,0 +1,7 @@
+supply: "&6Siege Supply: &f{current}&7/&f{max}"
+raid-declare: "&6Raid declared. Keep your flag alive through the warmup."
+craft-deny: "&cYou cannot craft that yet."
+upgrade: "&6Castle Core upgraded to {tier}."
+ally: "&aInvite sent to {player}."
+language-set: "&aLanguage set to English."
+raid-info: "&6Raid state: &f{state}"

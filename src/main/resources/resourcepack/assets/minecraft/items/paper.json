@@ -1,0 +1,1447 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "entries": [
+      {
+        "threshold": 1001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/mythril_ingot"
+        }
+      },
+      {
+        "threshold": 1002,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/firestone_shard"
+        }
+      },
+      {
+        "threshold": 1003,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/moonstone"
+        }
+      },
+      {
+        "threshold": 1004,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/hell_shard"
+        }
+      },
+      {
+        "threshold": 1005,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/rune_shard"
+        }
+      },
+      {
+        "threshold": 2001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/mythril_ore"
+        }
+      },
+      {
+        "threshold": 2002,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/firestone_ore"
+        }
+      },
+      {
+        "threshold": 2003,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/moonstone_ore"
+        }
+      },
+      {
+        "threshold": 2004,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/hell_ore"
+        }
+      },
+      {
+        "threshold": 2005,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/runestone"
+        }
+      },
+      {
+        "threshold": 3101,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/polished_mythril"
+        }
+      },
+      {
+        "threshold": 3102,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/crystal_block"
+        }
+      },
+      {
+        "threshold": 3103,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/dense_obsidian"
+        }
+      },
+      {
+        "threshold": 3104,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:block/hell_stone"
+        }
+      },
+      {
+        "threshold": 5002,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/boomstick"
+        }
+      },
+      {
+        "threshold": 5007,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/battering_ram"
+        }
+      },
+      {
+        "threshold": 5008,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/repair_wand"
+        }
+      },
+      {
+        "threshold": 5012,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/flame_drill"
+        }
+      },
+      {
+        "threshold": 5013,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/sapper_charge"
+        }
+      },
+      {
+        "threshold": 5014,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult"
+        }
+      },
+      {
+        "threshold": 5015,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult_explosive_1"
+        }
+      },
+      {
+        "threshold": 5016,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult_explosive_2"
+        }
+      },
+      {
+        "threshold": 5017,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult_explosive_3"
+        }
+      },
+      {
+        "threshold": 5018,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult_explosive_4"
+        }
+      },
+      {
+        "threshold": 5019,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult_explosive_5"
+        }
+      },
+      {
+        "threshold": 5020,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult_base"
+        }
+      },
+      {
+        "threshold": 5021,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/catapult_arm"
+        }
+      },
+      {
+        "threshold": 5022,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder"
+        }
+      },
+      {
+        "threshold": 5023,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_3"
+        }
+      },
+      {
+        "threshold": 5024,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_4"
+        }
+      },
+      {
+        "threshold": 5025,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_5"
+        }
+      },
+      {
+        "threshold": 5026,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_6"
+        }
+      },
+      {
+        "threshold": 5027,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_7"
+        }
+      },
+      {
+        "threshold": 5028,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_8"
+        }
+      },
+      {
+        "threshold": 5029,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_9"
+        }
+      },
+      {
+        "threshold": 5030,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_10"
+        }
+      },
+      {
+        "threshold": 5031,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/siege_ladder_seg"
+        }
+      },
+      {
+        "threshold": 5032,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/large_battering_ram"
+        }
+      },
+      {
+        "threshold": 5033,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/large_battering_ram_frame"
+        }
+      },
+      {
+        "threshold": 5034,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/large_battering_ram_beam"
+        }
+      },
+      {
+        "threshold": 5035,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/large_battering_ram_chain"
+        }
+      },
+      {
+        "threshold": 5036,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left"
+        }
+      },
+      {
+        "threshold": 5037,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right"
+        }
+      },
+      {
+        "threshold": 5038,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier1"
+        }
+      },
+      {
+        "threshold": 5039,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier2"
+        }
+      },
+      {
+        "threshold": 5040,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier3"
+        }
+      },
+      {
+        "threshold": 5041,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier4"
+        }
+      },
+      {
+        "threshold": 5042,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier5"
+        }
+      },
+      {
+        "threshold": 5043,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier1_decayed"
+        }
+      },
+      {
+        "threshold": 5044,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier2_decayed"
+        }
+      },
+      {
+        "threshold": 5045,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier3_decayed"
+        }
+      },
+      {
+        "threshold": 5046,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier4_decayed"
+        }
+      },
+      {
+        "threshold": 5047,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_core_shell_tier5_decayed"
+        }
+      },
+      {
+        "threshold": 5048,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gate_brace"
+        }
+      },
+      {
+        "threshold": 5053,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/boiling_oil"
+        }
+      },
+      {
+        "threshold": 5054,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/binding_table"
+        }
+      },
+      {
+        "threshold": 5060,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_1"
+        }
+      },
+      {
+        "threshold": 5061,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_2"
+        }
+      },
+      {
+        "threshold": 5062,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_3"
+        }
+      },
+      {
+        "threshold": 5063,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_4"
+        }
+      },
+      {
+        "threshold": 5064,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_5"
+        }
+      },
+      {
+        "threshold": 5070,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_1_planted"
+        }
+      },
+      {
+        "threshold": 5071,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_2_planted"
+        }
+      },
+      {
+        "threshold": 5072,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_3_planted"
+        }
+      },
+      {
+        "threshold": 5073,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_4_planted"
+        }
+      },
+      {
+        "threshold": 5074,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/raid_flag_5_planted"
+        }
+      },
+      {
+        "threshold": 5101,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_status"
+        }
+      },
+      {
+        "threshold": 5102,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_mana"
+        }
+      },
+      {
+        "threshold": 5103,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_perimeter"
+        }
+      },
+      {
+        "threshold": 5104,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_upgrade"
+        }
+      },
+      {
+        "threshold": 5105,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_move"
+        }
+      },
+      {
+        "threshold": 5106,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_transfer"
+        }
+      },
+      {
+        "threshold": 5107,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_leave"
+        }
+      },
+      {
+        "threshold": 5108,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_deconstruct"
+        }
+      },
+      {
+        "threshold": 5109,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_confirm"
+        }
+      },
+      {
+        "threshold": 5110,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_cancel"
+        }
+      },
+      {
+        "threshold": 5111,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_back"
+        }
+      },
+      {
+        "threshold": 5112,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_max_tier"
+        }
+      },
+      {
+        "threshold": 5114,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_blank"
+        }
+      },
+      {
+        "threshold": 5115,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_slot"
+        }
+      },
+      {
+        "threshold": 5116,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_binding_wall"
+        }
+      },
+      {
+        "threshold": 5117,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_binding_craft"
+        }
+      },
+      {
+        "threshold": 5118,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gui_binding_mark_slot"
+        }
+      },
+      {
+        "threshold": 5121,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/core_breaker_1"
+        }
+      },
+      {
+        "threshold": 5122,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/core_breaker_2"
+        }
+      },
+      {
+        "threshold": 5123,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/core_breaker_3"
+        }
+      },
+      {
+        "threshold": 5124,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/core_breaker_4"
+        }
+      },
+      {
+        "threshold": 5125,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/core_breaker_5"
+        }
+      },
+      {
+        "threshold": 5201,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_plank"
+        }
+      },
+      {
+        "threshold": 5202,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_wood"
+        }
+      },
+      {
+        "threshold": 5203,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_cobble"
+        }
+      },
+      {
+        "threshold": 5204,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_diamond"
+        }
+      },
+      {
+        "threshold": 5205,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_emerald"
+        }
+      },
+      {
+        "threshold": 5206,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_brick"
+        }
+      },
+      {
+        "threshold": 5207,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_iron"
+        }
+      },
+      {
+        "threshold": 5208,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_hell_stone"
+        }
+      },
+      {
+        "threshold": 5209,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_netherite"
+        }
+      },
+      {
+        "threshold": 5210,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_mythril"
+        }
+      },
+      {
+        "threshold": 5211,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_runestone"
+        }
+      },
+      {
+        "threshold": 5212,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/reinforce_voidstone"
+        }
+      },
+      {
+        "threshold": 5400,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x4"
+        }
+      },
+      {
+        "threshold": 5401,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x4"
+        }
+      },
+      {
+        "threshold": 5402,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x5"
+        }
+      },
+      {
+        "threshold": 5403,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x5"
+        }
+      },
+      {
+        "threshold": 5404,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x6"
+        }
+      },
+      {
+        "threshold": 5405,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x6"
+        }
+      },
+      {
+        "threshold": 5406,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x7"
+        }
+      },
+      {
+        "threshold": 5407,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x7"
+        }
+      },
+      {
+        "threshold": 5408,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x8"
+        }
+      },
+      {
+        "threshold": 5409,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x8"
+        }
+      },
+      {
+        "threshold": 5410,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x4"
+        }
+      },
+      {
+        "threshold": 5411,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x4"
+        }
+      },
+      {
+        "threshold": 5412,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x5"
+        }
+      },
+      {
+        "threshold": 5413,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x5"
+        }
+      },
+      {
+        "threshold": 5414,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x6"
+        }
+      },
+      {
+        "threshold": 5415,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x6"
+        }
+      },
+      {
+        "threshold": 5416,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x7"
+        }
+      },
+      {
+        "threshold": 5417,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x7"
+        }
+      },
+      {
+        "threshold": 5418,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x8"
+        }
+      },
+      {
+        "threshold": 5419,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x8"
+        }
+      },
+      {
+        "threshold": 5420,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x4"
+        }
+      },
+      {
+        "threshold": 5421,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x4"
+        }
+      },
+      {
+        "threshold": 5422,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x5"
+        }
+      },
+      {
+        "threshold": 5423,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x5"
+        }
+      },
+      {
+        "threshold": 5424,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x6"
+        }
+      },
+      {
+        "threshold": 5425,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x6"
+        }
+      },
+      {
+        "threshold": 5426,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x7"
+        }
+      },
+      {
+        "threshold": 5427,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x7"
+        }
+      },
+      {
+        "threshold": 5428,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x8"
+        }
+      },
+      {
+        "threshold": 5429,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x8"
+        }
+      },
+      {
+        "threshold": 5430,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x4"
+        }
+      },
+      {
+        "threshold": 5431,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x4"
+        }
+      },
+      {
+        "threshold": 5432,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x5"
+        }
+      },
+      {
+        "threshold": 5433,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x5"
+        }
+      },
+      {
+        "threshold": 5434,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x6"
+        }
+      },
+      {
+        "threshold": 5435,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x6"
+        }
+      },
+      {
+        "threshold": 5436,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x7"
+        }
+      },
+      {
+        "threshold": 5437,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x7"
+        }
+      },
+      {
+        "threshold": 5438,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x8"
+        }
+      },
+      {
+        "threshold": 5439,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x8"
+        }
+      },
+      {
+        "threshold": 5440,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x4"
+        }
+      },
+      {
+        "threshold": 5441,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x4"
+        }
+      },
+      {
+        "threshold": 5442,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x5"
+        }
+      },
+      {
+        "threshold": 5443,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x5"
+        }
+      },
+      {
+        "threshold": 5444,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x6"
+        }
+      },
+      {
+        "threshold": 5445,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x6"
+        }
+      },
+      {
+        "threshold": 5446,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x7"
+        }
+      },
+      {
+        "threshold": 5447,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x7"
+        }
+      },
+      {
+        "threshold": 5448,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x8"
+        }
+      },
+      {
+        "threshold": 5449,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x8"
+        }
+      },
+      {
+        "threshold": 5450,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x4_arch"
+        }
+      },
+      {
+        "threshold": 5451,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x4_arch"
+        }
+      },
+      {
+        "threshold": 5452,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x5_arch"
+        }
+      },
+      {
+        "threshold": 5453,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x5_arch"
+        }
+      },
+      {
+        "threshold": 5454,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x6_arch"
+        }
+      },
+      {
+        "threshold": 5455,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x6_arch"
+        }
+      },
+      {
+        "threshold": 5456,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x7_arch"
+        }
+      },
+      {
+        "threshold": 5457,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x7_arch"
+        }
+      },
+      {
+        "threshold": 5458,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_3x8_arch"
+        }
+      },
+      {
+        "threshold": 5459,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_3x8_arch"
+        }
+      },
+      {
+        "threshold": 5460,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x4_arch"
+        }
+      },
+      {
+        "threshold": 5461,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x4_arch"
+        }
+      },
+      {
+        "threshold": 5462,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x5_arch"
+        }
+      },
+      {
+        "threshold": 5463,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x5_arch"
+        }
+      },
+      {
+        "threshold": 5464,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x6_arch"
+        }
+      },
+      {
+        "threshold": 5465,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x6_arch"
+        }
+      },
+      {
+        "threshold": 5466,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x7_arch"
+        }
+      },
+      {
+        "threshold": 5467,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x7_arch"
+        }
+      },
+      {
+        "threshold": 5468,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_4x8_arch"
+        }
+      },
+      {
+        "threshold": 5469,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_4x8_arch"
+        }
+      },
+      {
+        "threshold": 5470,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x4_arch"
+        }
+      },
+      {
+        "threshold": 5471,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x4_arch"
+        }
+      },
+      {
+        "threshold": 5472,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x5_arch"
+        }
+      },
+      {
+        "threshold": 5473,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x5_arch"
+        }
+      },
+      {
+        "threshold": 5474,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x6_arch"
+        }
+      },
+      {
+        "threshold": 5475,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x6_arch"
+        }
+      },
+      {
+        "threshold": 5476,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x7_arch"
+        }
+      },
+      {
+        "threshold": 5477,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x7_arch"
+        }
+      },
+      {
+        "threshold": 5478,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_5x8_arch"
+        }
+      },
+      {
+        "threshold": 5479,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_5x8_arch"
+        }
+      },
+      {
+        "threshold": 5480,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x4_arch"
+        }
+      },
+      {
+        "threshold": 5481,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x4_arch"
+        }
+      },
+      {
+        "threshold": 5482,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x5_arch"
+        }
+      },
+      {
+        "threshold": 5483,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x5_arch"
+        }
+      },
+      {
+        "threshold": 5484,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x6_arch"
+        }
+      },
+      {
+        "threshold": 5485,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x6_arch"
+        }
+      },
+      {
+        "threshold": 5486,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x7_arch"
+        }
+      },
+      {
+        "threshold": 5487,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x7_arch"
+        }
+      },
+      {
+        "threshold": 5488,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_6x8_arch"
+        }
+      },
+      {
+        "threshold": 5489,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_6x8_arch"
+        }
+      },
+      {
+        "threshold": 5490,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x4_arch"
+        }
+      },
+      {
+        "threshold": 5491,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x4_arch"
+        }
+      },
+      {
+        "threshold": 5492,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x5_arch"
+        }
+      },
+      {
+        "threshold": 5493,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x5_arch"
+        }
+      },
+      {
+        "threshold": 5494,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x6_arch"
+        }
+      },
+      {
+        "threshold": 5495,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x6_arch"
+        }
+      },
+      {
+        "threshold": 5496,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x7_arch"
+        }
+      },
+      {
+        "threshold": 5497,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x7_arch"
+        }
+      },
+      {
+        "threshold": 5498,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_left_7x8_arch"
+        }
+      },
+      {
+        "threshold": 5499,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/castle_gate_right_7x8_arch"
+        }
+      },
+      {
+        "threshold": 5500,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gate_brace_3"
+        }
+      },
+      {
+        "threshold": 5501,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gate_brace_4"
+        }
+      },
+      {
+        "threshold": 5502,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gate_brace_5"
+        }
+      },
+      {
+        "threshold": 5503,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gate_brace_6"
+        }
+      },
+      {
+        "threshold": 5504,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/gate_brace_7"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/paper"
+    }
+  }
+}

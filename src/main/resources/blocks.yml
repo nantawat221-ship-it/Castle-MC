@@ -1,0 +1,1380 @@
+# Decorative / placeable custom blocks (separate from config.yml ores).
+# Ores use CUSTOM_HEAD notes 1-3,5; dense_obsidian=4; hell_stone=6; cores 12+.
+
+blocks:
+  polished_mythril:
+    display-name: "&bPolished Mythril"
+    instrument: CUSTOM_HEAD
+    note: 10
+    hardness: 2.0
+    min-tier: WOOD
+    block-custom-model-data: 3101
+    drop:
+      material: PAPER
+      custom-model-data: 3101
+      name: "&bPolished Mythril"
+      lore:
+        - "&7Decorative block"
+      amount: 1
+      fortune: false
+
+  crystal_block:
+    display-name: "&dCrystal Block"
+    instrument: CUSTOM_HEAD
+    note: 11
+    hardness: 3.0
+    min-tier: IRON
+    block-custom-model-data: 3102
+    drop:
+      material: PAPER
+      custom-model-data: 3102
+      name: "&dCrystal Block"
+      lore:
+        - "&7Decorative block"
+      amount: 1
+      fortune: false
+
+  dense_obsidian:
+    display-name: "&5Dense Obsidian"
+    instrument: CUSTOM_HEAD
+    note: 4
+    hardness: 55.0
+    min-tier: DIAMOND
+    block-custom-model-data: 3103
+    drop:
+      material: PAPER
+      custom-model-data: 3103
+      name: "&5Dense Obsidian"
+      lore:
+        - "&7Crafted from 9 Obsidian"
+      amount: 1
+      fortune: false
+
+  hell_stone:
+    display-name: "&4Hell Stone"
+    instrument: CUSTOM_HEAD
+    note: 6
+    hardness: 8.0
+    min-tier: IRON
+    block-custom-model-data: 3104
+    drop:
+      material: PAPER
+      custom-model-data: 3104
+      name: "&4Hell Stone"
+      lore:
+        - "&eUsed for Reinforce Hell Stone"
+      amount: 1
+      fortune: false
+
+  # Reinforce protection walls (COW_BELL notes 0-11)
+  reinforce_plank:
+    display-name: "&6Reinforce Timber"
+    instrument: COW_BELL
+    note: 0
+    hardness: 1.5
+    min-tier: WOOD
+    block-custom-model-data: 5201
+    drop:
+      material: PAPER
+      custom-model-data: 5201
+      name: "&6Reinforce Timber"
+      lore:
+        - "&7Tier 1 · HP 50"
+        - "&7Castle timber boarding"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_wood:
+    display-name: "&6Reinforce Timber Frame"
+    instrument: COW_BELL
+    note: 1
+    hardness: 2.1
+    min-tier: WOOD
+    block-custom-model-data: 5202
+    drop:
+      material: PAPER
+      custom-model-data: 5202
+      name: "&6Reinforce Timber Frame"
+      lore:
+        - "&7Tier 2 · HP 100"
+        - "&7Iron-bracketed timber frame"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_cobble:
+    display-name: "&6Reinforce Cobble Masonry"
+    instrument: COW_BELL
+    note: 2
+    hardness: 2.7
+    min-tier: WOOD
+    block-custom-model-data: 5203
+    drop:
+      material: PAPER
+      custom-model-data: 5203
+      name: "&6Reinforce Cobble Masonry"
+      lore:
+        - "&7Tier 3 · HP 150"
+        - "&7Rough cobble keep stone"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_brick:
+    display-name: "&bReinforce Stone Brick"
+    instrument: COW_BELL
+    note: 5
+    hardness: 3.3
+    min-tier: STONE
+    block-custom-model-data: 5206
+    drop:
+      material: PAPER
+      custom-model-data: 5206
+      name: "&bReinforce Stone Brick"
+      lore:
+        - "&7Tier 4 · HP 250"
+        - "&7Castle stone brick masonry"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_iron:
+    display-name: "&dReinforce Ironbound"
+    instrument: COW_BELL
+    note: 6
+    hardness: 3.9
+    min-tier: IRON
+    block-custom-model-data: 5207
+    drop:
+      material: PAPER
+      custom-model-data: 5207
+      name: "&dReinforce Ironbound"
+      lore:
+        - "&7Tier 5 · HP 450"
+        - "&7Iron-banded castle brick"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_hell_stone:
+    display-name: "&4Reinforce Hellstone Keep"
+    instrument: COW_BELL
+    note: 7
+    hardness: 4.5
+    min-tier: IRON
+    block-custom-model-data: 5208
+    drop:
+      material: PAPER
+      custom-model-data: 5208
+      name: "&4Reinforce Hellstone Keep"
+      lore:
+        - "&7Tier 6 · HP 750"
+        - "&7Basalt brick with copper bands"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_emerald:
+    display-name: "&aReinforce Emerald Inlay"
+    instrument: COW_BELL
+    note: 4
+    hardness: 5.1
+    min-tier: IRON
+    block-custom-model-data: 5205
+    drop:
+      material: PAPER
+      custom-model-data: 5205
+      name: "&aReinforce Emerald Inlay"
+      lore:
+        - "&7Tier 7 · HP 1300"
+        - "&7Masonry with emerald inlays"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_diamond:
+    display-name: "&bReinforce Diamondseal"
+    instrument: COW_BELL
+    note: 3
+    hardness: 5.6
+    min-tier: IRON
+    block-custom-model-data: 5204
+    drop:
+      material: PAPER
+      custom-model-data: 5204
+      name: "&bReinforce Diamondseal"
+      lore:
+        - "&7Tier 8 · HP 2250"
+        - "&7Blue-grey brick, diamond seals"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_netherite:
+    display-name: "&dReinforce Netherbound"
+    instrument: COW_BELL
+    note: 8
+    hardness: 6.2
+    min-tier: DIAMOND
+    block-custom-model-data: 5209
+    drop:
+      material: PAPER
+      custom-model-data: 5209
+      name: "&dReinforce Netherbound"
+      lore:
+        - "&7Tier 9 · HP 4000"
+        - "&7Blackstone brick, dark metal bands"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_mythril:
+    display-name: "&5Reinforce Mythril Keep"
+    instrument: COW_BELL
+    note: 9
+    hardness: 6.8
+    min-tier: DIAMOND
+    block-custom-model-data: 5210
+    drop:
+      material: PAPER
+      custom-model-data: 5210
+      name: "&5Reinforce Mythril Keep"
+      lore:
+        - "&7Tier 10 · HP 7000"
+        - "&7Blue fortress brick, mythril trim"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_runestone:
+    display-name: "&5Reinforce Runestone"
+    instrument: COW_BELL
+    note: 10
+    hardness: 7.4
+    min-tier: DIAMOND
+    block-custom-model-data: 5211
+    drop:
+      material: PAPER
+      custom-model-data: 5211
+      name: "&5Reinforce Runestone"
+      lore:
+        - "&7Tier 11 · HP 12000"
+        - "&7Runic masonry with gold caps"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  reinforce_voidstone:
+    display-name: "&5Reinforce Voidstone"
+    instrument: COW_BELL
+    note: 11
+    hardness: 8.0
+    min-tier: DIAMOND
+    block-custom-model-data: 5212
+    drop:
+      material: PAPER
+      custom-model-data: 5212
+      name: "&5Reinforce Voidstone"
+      lore:
+        - "&7Tier 12 · HP 20000"
+        - "&7Void-black keep brick, violet trim"
+        - "&eSneak + place higher tier &7to upgrade"
+        - "&8Upgrade refunds old mats by remaining HP%"
+      amount: 1
+      fortune: false
+
+  # Reinforce deco shapes (slabs + stairs) — note-block host, full collision
+
+  # Reinforce deco shapes (slabs + stairs) — note-block host, full collision
+  reinforce_plank_slab:
+    display-name: "&6Reinforce Timber Slab"
+    instrument: BANJO
+    note: 0
+    hardness: 1.5
+    min-tier: WOOD
+    block-custom-model-data: 5220
+    drop:
+      material: PAPER
+      custom-model-data: 5220
+      name: "&6Reinforce Timber Slab"
+      lore:
+        - "&7Tier 1 · HP 50"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_plank_stairs_n:
+    display-name: "&6Reinforce Timber Stairs"
+    instrument: DIDGERIDOO
+    note: 0
+    hardness: 1.5
+    min-tier: WOOD
+    block-custom-model-data: 5240
+    drop:
+      material: PAPER
+      custom-model-data: 5240
+      name: "&6Reinforce Timber Stairs"
+      lore:
+        - "&7Tier 1 · HP 50"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_plank_stairs_e:
+    display-name: "&6Reinforce Timber Stairs"
+    instrument: DIDGERIDOO
+    note: 12
+    hardness: 1.5
+    min-tier: WOOD
+    block-custom-model-data: 5240
+    drop:
+      material: PAPER
+      custom-model-data: 5240
+      name: "&6Reinforce Timber Stairs"
+      lore:
+        - "&7Tier 1 · HP 50"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_plank_stairs_s:
+    display-name: "&6Reinforce Timber Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 0
+    hardness: 1.5
+    min-tier: WOOD
+    block-custom-model-data: 5240
+    drop:
+      material: PAPER
+      custom-model-data: 5240
+      name: "&6Reinforce Timber Stairs"
+      lore:
+        - "&7Tier 1 · HP 50"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_plank_stairs_w:
+    display-name: "&6Reinforce Timber Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 12
+    hardness: 1.5
+    min-tier: WOOD
+    block-custom-model-data: 5240
+    drop:
+      material: PAPER
+      custom-model-data: 5240
+      name: "&6Reinforce Timber Stairs"
+      lore:
+        - "&7Tier 1 · HP 50"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_wood_slab:
+    display-name: "&6Reinforce Timber Frame Slab"
+    instrument: BANJO
+    note: 1
+    hardness: 2.1
+    min-tier: WOOD
+    block-custom-model-data: 5221
+    drop:
+      material: PAPER
+      custom-model-data: 5221
+      name: "&6Reinforce Timber Frame Slab"
+      lore:
+        - "&7Tier 2 · HP 100"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_wood_stairs_n:
+    display-name: "&6Reinforce Timber Frame Stairs"
+    instrument: DIDGERIDOO
+    note: 1
+    hardness: 2.1
+    min-tier: WOOD
+    block-custom-model-data: 5241
+    drop:
+      material: PAPER
+      custom-model-data: 5241
+      name: "&6Reinforce Timber Frame Stairs"
+      lore:
+        - "&7Tier 2 · HP 100"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_wood_stairs_e:
+    display-name: "&6Reinforce Timber Frame Stairs"
+    instrument: DIDGERIDOO
+    note: 13
+    hardness: 2.1
+    min-tier: WOOD
+    block-custom-model-data: 5241
+    drop:
+      material: PAPER
+      custom-model-data: 5241
+      name: "&6Reinforce Timber Frame Stairs"
+      lore:
+        - "&7Tier 2 · HP 100"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_wood_stairs_s:
+    display-name: "&6Reinforce Timber Frame Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 1
+    hardness: 2.1
+    min-tier: WOOD
+    block-custom-model-data: 5241
+    drop:
+      material: PAPER
+      custom-model-data: 5241
+      name: "&6Reinforce Timber Frame Stairs"
+      lore:
+        - "&7Tier 2 · HP 100"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_wood_stairs_w:
+    display-name: "&6Reinforce Timber Frame Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 13
+    hardness: 2.1
+    min-tier: WOOD
+    block-custom-model-data: 5241
+    drop:
+      material: PAPER
+      custom-model-data: 5241
+      name: "&6Reinforce Timber Frame Stairs"
+      lore:
+        - "&7Tier 2 · HP 100"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_cobble_slab:
+    display-name: "&6Reinforce Cobble Masonry Slab"
+    instrument: BANJO
+    note: 2
+    hardness: 2.7
+    min-tier: WOOD
+    block-custom-model-data: 5222
+    drop:
+      material: PAPER
+      custom-model-data: 5222
+      name: "&6Reinforce Cobble Masonry Slab"
+      lore:
+        - "&7Tier 3 · HP 150"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_cobble_stairs_n:
+    display-name: "&6Reinforce Cobble Masonry Stairs"
+    instrument: DIDGERIDOO
+    note: 2
+    hardness: 2.7
+    min-tier: WOOD
+    block-custom-model-data: 5242
+    drop:
+      material: PAPER
+      custom-model-data: 5242
+      name: "&6Reinforce Cobble Masonry Stairs"
+      lore:
+        - "&7Tier 3 · HP 150"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_cobble_stairs_e:
+    display-name: "&6Reinforce Cobble Masonry Stairs"
+    instrument: DIDGERIDOO
+    note: 14
+    hardness: 2.7
+    min-tier: WOOD
+    block-custom-model-data: 5242
+    drop:
+      material: PAPER
+      custom-model-data: 5242
+      name: "&6Reinforce Cobble Masonry Stairs"
+      lore:
+        - "&7Tier 3 · HP 150"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_cobble_stairs_s:
+    display-name: "&6Reinforce Cobble Masonry Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 2
+    hardness: 2.7
+    min-tier: WOOD
+    block-custom-model-data: 5242
+    drop:
+      material: PAPER
+      custom-model-data: 5242
+      name: "&6Reinforce Cobble Masonry Stairs"
+      lore:
+        - "&7Tier 3 · HP 150"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_cobble_stairs_w:
+    display-name: "&6Reinforce Cobble Masonry Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 14
+    hardness: 2.7
+    min-tier: WOOD
+    block-custom-model-data: 5242
+    drop:
+      material: PAPER
+      custom-model-data: 5242
+      name: "&6Reinforce Cobble Masonry Stairs"
+      lore:
+        - "&7Tier 3 · HP 150"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_diamond_slab:
+    display-name: "&6Reinforce Diamondseal Slab"
+    instrument: BANJO
+    note: 3
+    hardness: 5.7
+    min-tier: DIAMOND
+    block-custom-model-data: 5223
+    drop:
+      material: PAPER
+      custom-model-data: 5223
+      name: "&6Reinforce Diamondseal Slab"
+      lore:
+        - "&7Tier 8 · HP 2250"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_diamond_stairs_n:
+    display-name: "&6Reinforce Diamondseal Stairs"
+    instrument: DIDGERIDOO
+    note: 3
+    hardness: 5.7
+    min-tier: DIAMOND
+    block-custom-model-data: 5243
+    drop:
+      material: PAPER
+      custom-model-data: 5243
+      name: "&6Reinforce Diamondseal Stairs"
+      lore:
+        - "&7Tier 8 · HP 2250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_diamond_stairs_e:
+    display-name: "&6Reinforce Diamondseal Stairs"
+    instrument: DIDGERIDOO
+    note: 15
+    hardness: 5.7
+    min-tier: DIAMOND
+    block-custom-model-data: 5243
+    drop:
+      material: PAPER
+      custom-model-data: 5243
+      name: "&6Reinforce Diamondseal Stairs"
+      lore:
+        - "&7Tier 8 · HP 2250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_diamond_stairs_s:
+    display-name: "&6Reinforce Diamondseal Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 3
+    hardness: 5.7
+    min-tier: DIAMOND
+    block-custom-model-data: 5243
+    drop:
+      material: PAPER
+      custom-model-data: 5243
+      name: "&6Reinforce Diamondseal Stairs"
+      lore:
+        - "&7Tier 8 · HP 2250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_diamond_stairs_w:
+    display-name: "&6Reinforce Diamondseal Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 15
+    hardness: 5.7
+    min-tier: DIAMOND
+    block-custom-model-data: 5243
+    drop:
+      material: PAPER
+      custom-model-data: 5243
+      name: "&6Reinforce Diamondseal Stairs"
+      lore:
+        - "&7Tier 8 · HP 2250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_emerald_slab:
+    display-name: "&6Reinforce Emerald Inlay Slab"
+    instrument: BANJO
+    note: 4
+    hardness: 5.1
+    min-tier: IRON
+    block-custom-model-data: 5224
+    drop:
+      material: PAPER
+      custom-model-data: 5224
+      name: "&6Reinforce Emerald Inlay Slab"
+      lore:
+        - "&7Tier 7 · HP 1300"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_emerald_stairs_n:
+    display-name: "&6Reinforce Emerald Inlay Stairs"
+    instrument: DIDGERIDOO
+    note: 4
+    hardness: 5.1
+    min-tier: IRON
+    block-custom-model-data: 5244
+    drop:
+      material: PAPER
+      custom-model-data: 5244
+      name: "&6Reinforce Emerald Inlay Stairs"
+      lore:
+        - "&7Tier 7 · HP 1300"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_emerald_stairs_e:
+    display-name: "&6Reinforce Emerald Inlay Stairs"
+    instrument: DIDGERIDOO
+    note: 16
+    hardness: 5.1
+    min-tier: IRON
+    block-custom-model-data: 5244
+    drop:
+      material: PAPER
+      custom-model-data: 5244
+      name: "&6Reinforce Emerald Inlay Stairs"
+      lore:
+        - "&7Tier 7 · HP 1300"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_emerald_stairs_s:
+    display-name: "&6Reinforce Emerald Inlay Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 4
+    hardness: 5.1
+    min-tier: IRON
+    block-custom-model-data: 5244
+    drop:
+      material: PAPER
+      custom-model-data: 5244
+      name: "&6Reinforce Emerald Inlay Stairs"
+      lore:
+        - "&7Tier 7 · HP 1300"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_emerald_stairs_w:
+    display-name: "&6Reinforce Emerald Inlay Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 16
+    hardness: 5.1
+    min-tier: IRON
+    block-custom-model-data: 5244
+    drop:
+      material: PAPER
+      custom-model-data: 5244
+      name: "&6Reinforce Emerald Inlay Stairs"
+      lore:
+        - "&7Tier 7 · HP 1300"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_brick_slab:
+    display-name: "&6Reinforce Stone Brick Slab"
+    instrument: BANJO
+    note: 5
+    hardness: 3.3
+    min-tier: STONE
+    block-custom-model-data: 5225
+    drop:
+      material: PAPER
+      custom-model-data: 5225
+      name: "&6Reinforce Stone Brick Slab"
+      lore:
+        - "&7Tier 4 · HP 250"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_brick_stairs_n:
+    display-name: "&6Reinforce Stone Brick Stairs"
+    instrument: DIDGERIDOO
+    note: 5
+    hardness: 3.3
+    min-tier: STONE
+    block-custom-model-data: 5245
+    drop:
+      material: PAPER
+      custom-model-data: 5245
+      name: "&6Reinforce Stone Brick Stairs"
+      lore:
+        - "&7Tier 4 · HP 250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_brick_stairs_e:
+    display-name: "&6Reinforce Stone Brick Stairs"
+    instrument: DIDGERIDOO
+    note: 17
+    hardness: 3.3
+    min-tier: STONE
+    block-custom-model-data: 5245
+    drop:
+      material: PAPER
+      custom-model-data: 5245
+      name: "&6Reinforce Stone Brick Stairs"
+      lore:
+        - "&7Tier 4 · HP 250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_brick_stairs_s:
+    display-name: "&6Reinforce Stone Brick Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 5
+    hardness: 3.3
+    min-tier: STONE
+    block-custom-model-data: 5245
+    drop:
+      material: PAPER
+      custom-model-data: 5245
+      name: "&6Reinforce Stone Brick Stairs"
+      lore:
+        - "&7Tier 4 · HP 250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_brick_stairs_w:
+    display-name: "&6Reinforce Stone Brick Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 17
+    hardness: 3.3
+    min-tier: STONE
+    block-custom-model-data: 5245
+    drop:
+      material: PAPER
+      custom-model-data: 5245
+      name: "&6Reinforce Stone Brick Stairs"
+      lore:
+        - "&7Tier 4 · HP 250"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_iron_slab:
+    display-name: "&6Reinforce Ironbound Slab"
+    instrument: BANJO
+    note: 6
+    hardness: 3.9
+    min-tier: IRON
+    block-custom-model-data: 5226
+    drop:
+      material: PAPER
+      custom-model-data: 5226
+      name: "&6Reinforce Ironbound Slab"
+      lore:
+        - "&7Tier 5 · HP 450"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_iron_stairs_n:
+    display-name: "&6Reinforce Ironbound Stairs"
+    instrument: DIDGERIDOO
+    note: 6
+    hardness: 3.9
+    min-tier: IRON
+    block-custom-model-data: 5246
+    drop:
+      material: PAPER
+      custom-model-data: 5246
+      name: "&6Reinforce Ironbound Stairs"
+      lore:
+        - "&7Tier 5 · HP 450"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_iron_stairs_e:
+    display-name: "&6Reinforce Ironbound Stairs"
+    instrument: DIDGERIDOO
+    note: 18
+    hardness: 3.9
+    min-tier: IRON
+    block-custom-model-data: 5246
+    drop:
+      material: PAPER
+      custom-model-data: 5246
+      name: "&6Reinforce Ironbound Stairs"
+      lore:
+        - "&7Tier 5 · HP 450"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_iron_stairs_s:
+    display-name: "&6Reinforce Ironbound Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 6
+    hardness: 3.9
+    min-tier: IRON
+    block-custom-model-data: 5246
+    drop:
+      material: PAPER
+      custom-model-data: 5246
+      name: "&6Reinforce Ironbound Stairs"
+      lore:
+        - "&7Tier 5 · HP 450"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_iron_stairs_w:
+    display-name: "&6Reinforce Ironbound Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 18
+    hardness: 3.9
+    min-tier: IRON
+    block-custom-model-data: 5246
+    drop:
+      material: PAPER
+      custom-model-data: 5246
+      name: "&6Reinforce Ironbound Stairs"
+      lore:
+        - "&7Tier 5 · HP 450"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_hell_stone_slab:
+    display-name: "&6Reinforce Hellstone Keep Slab"
+    instrument: BANJO
+    note: 7
+    hardness: 4.5
+    min-tier: IRON
+    block-custom-model-data: 5227
+    drop:
+      material: PAPER
+      custom-model-data: 5227
+      name: "&6Reinforce Hellstone Keep Slab"
+      lore:
+        - "&7Tier 6 · HP 750"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_hell_stone_stairs_n:
+    display-name: "&6Reinforce Hellstone Keep Stairs"
+    instrument: DIDGERIDOO
+    note: 7
+    hardness: 4.5
+    min-tier: IRON
+    block-custom-model-data: 5247
+    drop:
+      material: PAPER
+      custom-model-data: 5247
+      name: "&6Reinforce Hellstone Keep Stairs"
+      lore:
+        - "&7Tier 6 · HP 750"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_hell_stone_stairs_e:
+    display-name: "&6Reinforce Hellstone Keep Stairs"
+    instrument: DIDGERIDOO
+    note: 19
+    hardness: 4.5
+    min-tier: IRON
+    block-custom-model-data: 5247
+    drop:
+      material: PAPER
+      custom-model-data: 5247
+      name: "&6Reinforce Hellstone Keep Stairs"
+      lore:
+        - "&7Tier 6 · HP 750"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_hell_stone_stairs_s:
+    display-name: "&6Reinforce Hellstone Keep Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 7
+    hardness: 4.5
+    min-tier: IRON
+    block-custom-model-data: 5247
+    drop:
+      material: PAPER
+      custom-model-data: 5247
+      name: "&6Reinforce Hellstone Keep Stairs"
+      lore:
+        - "&7Tier 6 · HP 750"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_hell_stone_stairs_w:
+    display-name: "&6Reinforce Hellstone Keep Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 19
+    hardness: 4.5
+    min-tier: IRON
+    block-custom-model-data: 5247
+    drop:
+      material: PAPER
+      custom-model-data: 5247
+      name: "&6Reinforce Hellstone Keep Stairs"
+      lore:
+        - "&7Tier 6 · HP 750"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_netherite_slab:
+    display-name: "&6Reinforce Netherbound Slab"
+    instrument: BANJO
+    note: 8
+    hardness: 6.3
+    min-tier: DIAMOND
+    block-custom-model-data: 5228
+    drop:
+      material: PAPER
+      custom-model-data: 5228
+      name: "&6Reinforce Netherbound Slab"
+      lore:
+        - "&7Tier 9 · HP 4000"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_netherite_stairs_n:
+    display-name: "&6Reinforce Netherbound Stairs"
+    instrument: DIDGERIDOO
+    note: 8
+    hardness: 6.3
+    min-tier: DIAMOND
+    block-custom-model-data: 5248
+    drop:
+      material: PAPER
+      custom-model-data: 5248
+      name: "&6Reinforce Netherbound Stairs"
+      lore:
+        - "&7Tier 9 · HP 4000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_netherite_stairs_e:
+    display-name: "&6Reinforce Netherbound Stairs"
+    instrument: DIDGERIDOO
+    note: 20
+    hardness: 6.3
+    min-tier: DIAMOND
+    block-custom-model-data: 5248
+    drop:
+      material: PAPER
+      custom-model-data: 5248
+      name: "&6Reinforce Netherbound Stairs"
+      lore:
+        - "&7Tier 9 · HP 4000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_netherite_stairs_s:
+    display-name: "&6Reinforce Netherbound Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 8
+    hardness: 6.3
+    min-tier: DIAMOND
+    block-custom-model-data: 5248
+    drop:
+      material: PAPER
+      custom-model-data: 5248
+      name: "&6Reinforce Netherbound Stairs"
+      lore:
+        - "&7Tier 9 · HP 4000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_netherite_stairs_w:
+    display-name: "&6Reinforce Netherbound Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 20
+    hardness: 6.3
+    min-tier: DIAMOND
+    block-custom-model-data: 5248
+    drop:
+      material: PAPER
+      custom-model-data: 5248
+      name: "&6Reinforce Netherbound Stairs"
+      lore:
+        - "&7Tier 9 · HP 4000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_mythril_slab:
+    display-name: "&6Reinforce Mythril Keep Slab"
+    instrument: BANJO
+    note: 9
+    hardness: 6.9
+    min-tier: DIAMOND
+    block-custom-model-data: 5229
+    drop:
+      material: PAPER
+      custom-model-data: 5229
+      name: "&6Reinforce Mythril Keep Slab"
+      lore:
+        - "&7Tier 10 · HP 7000"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_mythril_stairs_n:
+    display-name: "&6Reinforce Mythril Keep Stairs"
+    instrument: DIDGERIDOO
+    note: 9
+    hardness: 6.9
+    min-tier: DIAMOND
+    block-custom-model-data: 5249
+    drop:
+      material: PAPER
+      custom-model-data: 5249
+      name: "&6Reinforce Mythril Keep Stairs"
+      lore:
+        - "&7Tier 10 · HP 7000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_mythril_stairs_e:
+    display-name: "&6Reinforce Mythril Keep Stairs"
+    instrument: DIDGERIDOO
+    note: 21
+    hardness: 6.9
+    min-tier: DIAMOND
+    block-custom-model-data: 5249
+    drop:
+      material: PAPER
+      custom-model-data: 5249
+      name: "&6Reinforce Mythril Keep Stairs"
+      lore:
+        - "&7Tier 10 · HP 7000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_mythril_stairs_s:
+    display-name: "&6Reinforce Mythril Keep Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 9
+    hardness: 6.9
+    min-tier: DIAMOND
+    block-custom-model-data: 5249
+    drop:
+      material: PAPER
+      custom-model-data: 5249
+      name: "&6Reinforce Mythril Keep Stairs"
+      lore:
+        - "&7Tier 10 · HP 7000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_mythril_stairs_w:
+    display-name: "&6Reinforce Mythril Keep Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 21
+    hardness: 6.9
+    min-tier: DIAMOND
+    block-custom-model-data: 5249
+    drop:
+      material: PAPER
+      custom-model-data: 5249
+      name: "&6Reinforce Mythril Keep Stairs"
+      lore:
+        - "&7Tier 10 · HP 7000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_runestone_slab:
+    display-name: "&6Reinforce Runestone Slab"
+    instrument: BANJO
+    note: 10
+    hardness: 7.4
+    min-tier: DIAMOND
+    block-custom-model-data: 5230
+    drop:
+      material: PAPER
+      custom-model-data: 5230
+      name: "&6Reinforce Runestone Slab"
+      lore:
+        - "&7Tier 11 · HP 12000"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_runestone_stairs_n:
+    display-name: "&6Reinforce Runestone Stairs"
+    instrument: DIDGERIDOO
+    note: 10
+    hardness: 7.4
+    min-tier: DIAMOND
+    block-custom-model-data: 5250
+    drop:
+      material: PAPER
+      custom-model-data: 5250
+      name: "&6Reinforce Runestone Stairs"
+      lore:
+        - "&7Tier 11 · HP 12000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_runestone_stairs_e:
+    display-name: "&6Reinforce Runestone Stairs"
+    instrument: DIDGERIDOO
+    note: 22
+    hardness: 7.4
+    min-tier: DIAMOND
+    block-custom-model-data: 5250
+    drop:
+      material: PAPER
+      custom-model-data: 5250
+      name: "&6Reinforce Runestone Stairs"
+      lore:
+        - "&7Tier 11 · HP 12000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_runestone_stairs_s:
+    display-name: "&6Reinforce Runestone Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 10
+    hardness: 7.4
+    min-tier: DIAMOND
+    block-custom-model-data: 5250
+    drop:
+      material: PAPER
+      custom-model-data: 5250
+      name: "&6Reinforce Runestone Stairs"
+      lore:
+        - "&7Tier 11 · HP 12000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_runestone_stairs_w:
+    display-name: "&6Reinforce Runestone Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 22
+    hardness: 7.4
+    min-tier: DIAMOND
+    block-custom-model-data: 5250
+    drop:
+      material: PAPER
+      custom-model-data: 5250
+      name: "&6Reinforce Runestone Stairs"
+      lore:
+        - "&7Tier 11 · HP 12000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_voidstone_slab:
+    display-name: "&6Reinforce Voidstone Slab"
+    instrument: BANJO
+    note: 11
+    hardness: 8.0
+    min-tier: DIAMOND
+    block-custom-model-data: 5231
+    drop:
+      material: PAPER
+      custom-model-data: 5231
+      name: "&6Reinforce Voidstone Slab"
+      lore:
+        - "&7Tier 12 · HP 20000"
+        - "&7Wall deco slab · full-block collision"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_voidstone_stairs_n:
+    display-name: "&6Reinforce Voidstone Stairs"
+    instrument: DIDGERIDOO
+    note: 11
+    hardness: 8.0
+    min-tier: DIAMOND
+    block-custom-model-data: 5251
+    drop:
+      material: PAPER
+      custom-model-data: 5251
+      name: "&6Reinforce Voidstone Stairs"
+      lore:
+        - "&7Tier 12 · HP 20000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_voidstone_stairs_e:
+    display-name: "&6Reinforce Voidstone Stairs"
+    instrument: DIDGERIDOO
+    note: 23
+    hardness: 8.0
+    min-tier: DIAMOND
+    block-custom-model-data: 5251
+    drop:
+      material: PAPER
+      custom-model-data: 5251
+      name: "&6Reinforce Voidstone Stairs"
+      lore:
+        - "&7Tier 12 · HP 20000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_voidstone_stairs_s:
+    display-name: "&6Reinforce Voidstone Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 11
+    hardness: 8.0
+    min-tier: DIAMOND
+    block-custom-model-data: 5251
+    drop:
+      material: PAPER
+      custom-model-data: 5251
+      name: "&6Reinforce Voidstone Stairs"
+      lore:
+        - "&7Tier 12 · HP 20000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+
+  reinforce_voidstone_stairs_w:
+    display-name: "&6Reinforce Voidstone Stairs"
+    instrument: IRON_XYLOPHONE
+    note: 23
+    hardness: 8.0
+    min-tier: DIAMOND
+    block-custom-model-data: 5251
+    drop:
+      material: PAPER
+      custom-model-data: 5251
+      name: "&6Reinforce Voidstone Stairs"
+      lore:
+        - "&7Tier 12 · HP 20000"
+        - "&7Wall deco stairs · faces you when placed"
+        - "&8Same protection HP as full reinforce"
+      amount: 1
+      fortune: false
+

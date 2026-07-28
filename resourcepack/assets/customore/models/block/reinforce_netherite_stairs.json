@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "customore:block/reinforce_netherite",
+    "top": "customore:block/reinforce_netherite",
+    "side": "customore:block/reinforce_netherite"
+  }
+}

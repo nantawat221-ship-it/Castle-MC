@@ -1,0 +1,14 @@
+CustomOre resource pack credits
+================================
+
+Whimscape by kavast / Satellence contributors
+- https://modrinth.com/resourcepack/whimscape
+- License: All Rights Reserved (Modrinth)
+- Server use permitted per Whimscape FAQ ("Can I use Whimscape on my server? Yes.")
+
+CustomOrePlugin custom models, CMDs, and siege/ore assets
+- Overlay namespace: assets/customore/**
+- CustomOre minecraft item/blockstate overrides win on conflict
+
+Backup of pre-Whimscape CustomOre-only pack:
+- .backup/resourcepack-pre-whimscape-*

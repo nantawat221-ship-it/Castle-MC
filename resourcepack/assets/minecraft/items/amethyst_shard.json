@@ -1,0 +1,40 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "entries": [
+      {
+        "threshold": 5005,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/mana_crystal"
+        }
+      },
+      {
+        "threshold": 5009,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/mana_gem"
+        }
+      },
+      {
+        "threshold": 5010,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/mana_stone"
+        }
+      },
+      {
+        "threshold": 5011,
+        "model": {
+          "type": "minecraft:model",
+          "model": "customore:item/mana_rune"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/amethyst_shard"
+    }
+  }
+}

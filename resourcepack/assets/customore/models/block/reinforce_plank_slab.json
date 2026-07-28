@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "customore:block/reinforce_plank",
+    "top": "customore:block/reinforce_plank",
+    "side": "customore:block/reinforce_plank"
+  }
+}

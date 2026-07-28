@@ -1,0 +1,7 @@
+supply: "&6เสบียงล้อม: &f{current}&7/&f{max}"
+raid-declare: "&6ประกาศบุกแล้ว ปกป้องธงจนจบช่วงเตรียมตัว"
+craft-deny: "&cคุณยังสร้างสิ่งนี้ไม่ได้"
+upgrade: "&6อัปเกรด Castle Core เป็น {tier} แล้ว"
+ally: "&aส่งคำเชิญให้ {player} แล้ว"
+language-set: "&aตั้งค่าภาษาเป็นไทยแล้ว"
+raid-info: "&6สถานะการบุก: &f{state}"

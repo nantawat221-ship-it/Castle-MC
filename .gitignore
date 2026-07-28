@@ -1,0 +1,33 @@
+# Secrets
+.hf_token
+.tools/text2vox-pipeline/.hf_token
+.env
+
+# Build
+target/
+*.class
+*.jar
+!**/src/main/resources/**/*.jar
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local test server, tools, caches, backups
+test-server/
+.tools/
+.backup/
+backups/
+*.log
+
+# Agent / Cursor local
+.cursor/
+agent-transcripts/
+backups/

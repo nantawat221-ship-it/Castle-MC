@@ -1,0 +1,71 @@
+{
+	"credit": "Made with Blockbench",
+	"parent": "item/fake_generated",
+	"textures": {
+		"0": "item/breeze_spawn_egg",
+		"particle": "item/breeze_spawn_egg"
+	},
+	"elements": [
+		{
+			"name": "breeze_spawn_egg_0",
+			"from": [4, 9, 7.5],
+			"to": [12, 15, 8.5],
+			"faces": {
+				"north": {"uv": [12, 1, 4, 7], "texture": "#0"},
+				"east": {"uv": [11, 1, 12, 7], "texture": "#0"},
+				"south": {"uv": [4, 1, 12, 7], "texture": "#0"},
+				"west": {"uv": [4, 1, 5, 7], "texture": "#0"},
+				"up": {"uv": [4, 1, 12, 2], "texture": "#0"}
+			}
+		},
+		{
+			"name": "breeze_spawn_egg_1",
+			"from": [3, 11, 7.5],
+			"to": [4, 14, 8.5],
+			"faces": {
+				"north": {"uv": [4, 2, 3, 5], "texture": "#0"},
+				"south": {"uv": [3, 2, 4, 5], "texture": "#0"},
+				"west": {"uv": [3, 2, 4, 5], "texture": "#0"},
+				"up": {"uv": [3, 2, 4, 3], "texture": "#0"},
+				"down": {"uv": [3, 4, 4, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "breeze_spawn_egg_3",
+			"from": [3, 6, 7.5],
+			"to": [13, 9, 8.5],
+			"faces": {
+				"north": {"uv": [13, 7, 3, 10], "texture": "#0"},
+				"east": {"uv": [12, 7, 13, 10], "texture": "#0"},
+				"south": {"uv": [3, 7, 13, 10], "texture": "#0"},
+				"west": {"uv": [3, 7, 4, 10], "texture": "#0"},
+				"up": {"uv": [3, 7, 13, 8], "texture": "#0"},
+				"down": {"uv": [3, 9, 13, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "breeze_spawn_egg_4",
+			"from": [5, 4, 7.5],
+			"to": [12, 6, 8.5],
+			"faces": {
+				"north": {"uv": [12, 10, 5, 12], "texture": "#0"},
+				"east": {"uv": [11, 10, 12, 12], "texture": "#0"},
+				"south": {"uv": [5, 10, 12, 12], "texture": "#0"},
+				"west": {"uv": [5, 10, 6, 12], "texture": "#0"},
+				"down": {"uv": [5, 11, 12, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "breeze_spawn_egg_5",
+			"from": [6, 2, 7.5],
+			"to": [10, 4, 8.5],
+			"faces": {
+				"north": {"uv": [10, 12, 6, 14], "texture": "#0"},
+				"east": {"uv": [9, 12, 10, 14], "texture": "#0"},
+				"south": {"uv": [6, 12, 10, 14], "texture": "#0"},
+				"west": {"uv": [6, 12, 7, 14], "texture": "#0"},
+				"down": {"uv": [6, 13, 10, 14], "texture": "#0"}
+			}
+		}
+	]
+}

@@ -1,0 +1,173 @@
+# Worlds where custom ores will generate (leave empty for all worlds)
+# Decorative blocks live in blocks.yml (same plugin, separate file).
+worlds:
+  - world
+
+resource-pack:
+  enabled: true
+  port: 8163
+  # Blank = auto-detect LAN IP. Set to an address clients can reach (not 127.0.0.1 for LAN).
+  host: ""
+  require: true
+  prompt: "&bCustomOre + Whimscape &7(required)"
+
+# ItemsAdder REAL_NOTE style: NOTE_BLOCK + instrument/note.
+# Requires Paper: block-updates.disable-noteblock-updates: true
+# drop.silk-touch / fortune - mining options
+# light-level: 0-15 real world light via adjacent LIGHT blocks when exposed (0 = off)
+ores:
+  mythril:
+    display-name: "&bMythril Ore"
+    instrument: CUSTOM_HEAD
+    note: 1
+    hardness: 3.0
+    min-tier: IRON
+    light-level: 7
+    block-custom-model-data: 2001
+    replace:
+      - STONE
+      - DEEPSLATE
+    drop:
+      material: PAPER
+      custom-model-data: 1001
+      name: "&bMythril Ingot"
+      lore:
+        - "&7Rare magical metal"
+      amount: 1
+      fortune: true
+      silk-touch: true
+    generation:
+      enabled: true
+      min-y: -64
+      max-y: 32
+      vein-size: 4
+      veins-per-chunk: 3
+      chance: 0.6
+
+  firestone:
+    display-name: "&cFirestone Ore"
+    instrument: CUSTOM_HEAD
+    note: 2
+    hardness: 3.0
+    min-tier: IRON
+    light-level: 10
+    block-custom-model-data: 2002
+    replace:
+      - NETHERRACK
+    drop:
+      material: PAPER
+      custom-model-data: 1002
+      name: "&cFirestone Shard"
+      lore:
+        - "&7Burns with eternal flame"
+      amount: 2
+      fortune: true
+      silk-touch: true
+    generation:
+      enabled: true
+      min-y: 0
+      max-y: 128
+      vein-size: 6
+      veins-per-chunk: 8
+      chance: 0.8
+      worlds:
+        - world_nether
+
+  moonstone:
+    display-name: "&fMoonstone Ore"
+    instrument: CUSTOM_HEAD
+    note: 3
+    hardness: 3.0
+    min-tier: IRON
+    light-level: 5
+    block-custom-model-data: 2003
+    replace:
+      - STONE
+      - DEEPSLATE
+    drop:
+      material: PAPER
+      custom-model-data: 1003
+      name: "&fMoonstone"
+      lore:
+        - "&7Glows in the dark"
+      amount: 1
+      fortune: false
+      silk-touch: true
+    generation:
+      enabled: true
+      min-y: 0
+      max-y: 80
+      vein-size: 2
+      veins-per-chunk: 1
+      chance: 0.25
+
+  hell_ore:
+    display-name: "&4Hell Ore"
+    instrument: CUSTOM_HEAD
+    note: 5
+    hardness: 4.5
+    min-tier: IRON
+    light-level: 8
+    block-custom-model-data: 2004
+    replace:
+      - NETHERRACK
+    drop:
+      material: PAPER
+      custom-model-data: 1004
+      name: "&4Hell Shard"
+      lore:
+        - "&eCraft 9 → Hell Stone"
+      amount: 1
+      fortune: true
+      silk-touch: true
+    generation:
+      enabled: true
+      min-y: 16
+      max-y: 120
+      vein-size: 4
+      veins-per-chunk: 5
+      chance: 0.55
+      worlds:
+        - world_nether
+
+  runestone:
+    display-name: "&5Runestone"
+    # Host is BARRIER + ItemDisplay (not note-block). instrument/note kept for
+    # pack/item identity and WorldEdit id mapping only.
+    instrument: CUSTOM_HEAD
+    note: 7
+    hardness: 1.5
+    min-tier: STONE
+    light-level: 5
+    block-custom-model-data: 2005
+    replace:
+      - STONE
+      - DEEPSLATE
+    drop:
+      # Actual drop is siege Rune Shard (AMETHYST_SHARD CMD 5005) via OreManager.createDropItem
+      material: PAPER
+      custom-model-data: 1005
+      name: "&bRune Shard"
+      lore:
+        - "&7Castle upkeep & siege craft fuel"
+      min-amount: 2
+      max-amount: 3
+      fortune: true
+      silk-touch: true
+    generation:
+      enabled: true
+      # No vein replace — boulder sits on floors instead
+      veins-per-chunk: 0
+      vein-size: 1
+      chance: 0.0
+      min-y: -56
+      max-y: 48
+      cave-floor:
+        enabled: true
+        attempts-per-chunk: 14
+        chance: 0.40
+        cluster-extra: 2
+      surface:
+        enabled: true
+        # ~0.35% of new overworld chunks = one lonely surface boulder
+        chance: 0.0035

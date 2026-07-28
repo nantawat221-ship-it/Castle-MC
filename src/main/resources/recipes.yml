@@ -1,0 +1,71 @@
+# Custom crafting recipes (separate plugin section)
+# Recipes that use custom siege items are validated in-game (materials alone are not enough).
+# Vanilla crafting-table recipes are unlocked into the recipe book on join
+# (Binding Mark Station binds are station-only and do not appear there).
+
+enabled: true
+auto-unlock-recipe-book: true
+
+recipes:
+  # Shapeless: Repair Magic Wand + Rune Shard/Seal/Glyph/Elder Rune → wand with +charge
+  # Charge amounts from siege.yml → rune-shard / rune-seal / rune-glyph / elder-rune wand-charge
+  repair_wand_charge:
+    enabled: true
+
+  # Shapeless entry: 1 Amethyst + 1 Lapis + 1 Iron Nugget → Rune Shard
+  rune_shard_craft:
+    enabled: true
+
+  # Shaped ritual: 3 Gold + 1× Rune Shard + Paper → Rune Seal
+  mana_gem_craft:
+    enabled: true
+
+  # Shaped ritual: 1 Diamond + 2 Obsidian + 1× Rune Seal + 1 Echo → Rune Glyph
+  mana_stone_craft:
+    enabled: true
+
+  # Shaped ritual: 1 Echo + 2 Netherite Scrap + 1× Rune Glyph + 1 Diamond → Elder Rune
+  mana_rune_craft:
+    enabled: true
+
+  # Shapeless: 9 Obsidian → 1 Dense Obsidian
+  dense_obsidian_craft:
+    enabled: true
+
+  # Shapeless: 9 Hell Shards → 1 Hell Stone
+  hell_stone_craft:
+    enabled: true
+
+  # Shaped: 8 base + rune center → reinforce (DISABLED — use Binding Mark Station)
+  reinforce_craft:
+    enabled: false
+
+  # Shaped: Crafting Table + Iron + Rune Shard → Binding Mark Station
+  binding_table_craft:
+    enabled: true
+
+  # Shaped: Firestone Shards + Iron Pickaxe + Rune Seal + Blaze Rod → Flame Drill
+  flame_drill_craft:
+    enabled: true
+
+  # Shapeless: TNT + Iron Ingot + Hell Shard + Rune Seal → Sapper Charge
+  sapper_charge_craft:
+    enabled: true
+
+  # Shaped: sticks + iron + string + Rune Shard → Siege Ladder
+  siege_ladder_craft:
+    enabled: true
+
+  # Shapeless: 4 Cobble + 3 Iron + 1 Stick + Rune Seal → Siege Catapult
+  catapult_craft:
+    enabled: true
+
+  # Shapeless: Catapult Explosive T1–T5 (gunpowder/TNT ladder + runic fuel)
+  catapult_explosive_craft:
+    enabled: true
+
+  # Pack: war banner, early shard tools, mid seal brace, late glyph large ram, raid flags
+  # War banner: white banner + red dye + black dye + bone → cross+skull pattern
+  # Raid flag: stick + any banner + rune (+ nether star T5)
+  siege_gear_craft:
+    enabled: true

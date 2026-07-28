@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "customore:block/reinforce_iron",
+    "top": "customore:block/reinforce_iron",
+    "side": "customore:block/reinforce_iron"
+  }
+}

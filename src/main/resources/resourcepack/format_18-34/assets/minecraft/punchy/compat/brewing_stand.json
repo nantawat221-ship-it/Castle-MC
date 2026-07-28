@@ -1,0 +1,34 @@
+{
+  "itemSpecific": {
+    "minecraft:brewing_stand": {
+      "kind": "BLOCK",
+      "armKind": "BLOCK",
+      "transforms": {
+        "right": {
+          "scale": 1.0,
+          "offX": 0.022727251,
+          "offY": -0.185606,
+          "offZ": 0.3257575,
+          "rotX": -75.0,
+          "rotY": 0.0,
+          "rotZ": 0.0,
+          "pivotX": 0.0,
+          "pivotY": 0.123106,
+          "pivotZ": 0.0
+        },
+        "left": {
+          "scale": 1.0,
+          "offX": -0.022727251,
+          "offY": -0.185606,
+          "offZ": 0.3257575,
+          "rotX": -75.0,
+          "rotY": -0.0,
+          "rotZ": -0.0,
+          "pivotX": -0.0,
+          "pivotY": 0.123106,
+          "pivotZ": 0.0
+        }
+      }
+    }
+  }
+}
