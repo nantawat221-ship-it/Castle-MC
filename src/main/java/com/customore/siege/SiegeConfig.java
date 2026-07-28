@@ -145,6 +145,21 @@ public final class SiegeConfig {
     private boolean raidFlagHpRecountOnActive;
     private final Map<Integer, RaidFlagTier> raidFlagTiers = new HashMap<>();
     private final Map<SiegeToolType, SiegeToolDefinition> toolDefinitions = new EnumMap<>(SiegeToolType.class);
+    // Castle Guards (Citizens soft-depend)
+    private boolean guardsEnabled = true;
+    private double guardMaxHp = 40;
+    private double guardAggroRange = 16;
+    private double guardMeleeDamage = 4.0;
+    private double guardRangedDamage = 3.0;
+    private int guardAttackCooldownTicks = 20;
+    private double guardRegenPerSecond = 1.0;
+    private int guardRespawnSeconds = 60;
+    private int guardRaidRespawnSeconds = 120;
+    private int guardStuckTicks = 60;
+    private final Map<Integer, Integer> guardCapsByTier = new HashMap<>();
+    private Material hireTokenMaterial = Material.PAPER;
+    private int hireTokenModelData = 5200;
+    private String hireTokenDisplayName = ChatColor.YELLOW + "Hire Token";
     private final Map<Integer, CoreBreakerDefinition> coreBreakers = new HashMap<>();
     private final Map<Material, DefenseRule> defenseByMaterial = new EnumMap<>(Material.class);
     private final Map<String, DefenseRule> protectionByBlockId = new HashMap<>();
@@ -950,6 +965,34 @@ public final class SiegeConfig {
             ensureSoftDefaultCatalog("soft", SiegeToolType.EXPLOSIVE, softDefaultRule);
         }
         registerOpeningsAndTransparent(defense == null ? null : defense.getConfigurationSection("openings"));
+
+        // Castle Guards
+        ConfigurationSection guards = firstSection(config, "guards");
+        guardsEnabled = guards == null || guards.getBoolean("enabled", true);
+        guardMaxHp = Math.max(1.0, guards == null ? 40.0 : guards.getDouble("max-hp", 40.0));
+        guardAggroRange = Math.max(1.0, guards == null ? 16.0 : guards.getDouble("aggro-range", 16.0));
+        guardMeleeDamage = Math.max(0.1, guards == null ? 4.0 : guards.getDouble("melee-damage", 4.0));
+        guardRangedDamage = Math.max(0.1, guards == null ? 3.0 : guards.getDouble("ranged-damage", 3.0));
+        guardAttackCooldownTicks = Math.max(1, guards == null ? 20 : guards.getInt("attack-cooldown-ticks", 20));
+        guardRegenPerSecond = Math.max(0.0, guards == null ? 1.0 : guards.getDouble("regen-per-second", 1.0));
+        guardRespawnSeconds = Math.max(1, guards == null ? 60 : guards.getInt("respawn-seconds", 60));
+        guardRaidRespawnSeconds = Math.max(1, guards == null ? 120 : guards.getInt("raid-respawn-seconds", 120));
+        guardStuckTicks = Math.max(10, guards == null ? 60 : guards.getInt("stuck-ticks", 60));
+        guardCapsByTier.clear();
+        ConfigurationSection caps = guards == null ? null : guards.getConfigurationSection("caps-by-tier");
+        int[] defaultCaps = {0, 1, 2, 3, 4, 5};
+        for (int tier = 1; tier <= 5; tier++) {
+            int cap = caps == null ? defaultCaps[tier] : caps.getInt(String.valueOf(tier), defaultCaps[tier]);
+            guardCapsByTier.put(tier, Math.max(0, cap));
+        }
+        ConfigurationSection hireToken = firstSection(config, "guards.hire-token", "siege-items.hire_token");
+        hireTokenMaterial = material(
+                hireToken == null ? "PAPER" : hireToken.getString("material", "PAPER"),
+                Material.PAPER);
+        hireTokenModelData = hireToken == null ? 5200 : hireToken.getInt("custom-model-data", 5200);
+        hireTokenDisplayName = color(hireToken == null
+                ? "&eHire Token"
+                : hireToken.getString("display-name", "&eHire Token"));
     }
 
     private void loadProtection(ConfigurationSection protection) {
@@ -2216,6 +2259,62 @@ public final class SiegeConfig {
 
     public SiegeToolDefinition tool(SiegeToolType type) {
         return toolDefinitions.get(type);
+    }
+
+    public boolean isGuardsEnabled() {
+        return guardsEnabled;
+    }
+
+    public double getGuardMaxHp() {
+        return guardMaxHp;
+    }
+
+    public double getGuardAggroRange() {
+        return guardAggroRange;
+    }
+
+    public double getGuardMeleeDamage() {
+        return guardMeleeDamage;
+    }
+
+    public double getGuardRangedDamage() {
+        return guardRangedDamage;
+    }
+
+    public int getGuardAttackCooldownTicks() {
+        return guardAttackCooldownTicks;
+    }
+
+    public double getGuardRegenPerSecond() {
+        return guardRegenPerSecond;
+    }
+
+    public int getGuardRespawnSeconds() {
+        return guardRespawnSeconds;
+    }
+
+    public int getGuardRaidRespawnSeconds() {
+        return guardRaidRespawnSeconds;
+    }
+
+    public int getGuardStuckTicks() {
+        return guardStuckTicks;
+    }
+
+    public int getGuardCap(int tier) {
+        return guardCapsByTier.getOrDefault(Math.max(1, Math.min(5, tier)), 1);
+    }
+
+    public Material getHireTokenMaterial() {
+        return hireTokenMaterial;
+    }
+
+    public int getHireTokenModelData() {
+        return hireTokenModelData;
+    }
+
+    public String getHireTokenDisplayName() {
+        return hireTokenDisplayName;
     }
 
     public int getExplosiveRadius() {

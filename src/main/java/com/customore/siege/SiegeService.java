@@ -3,6 +3,7 @@ package com.customore.siege;
 import com.customore.CustomOrePlugin;
 import com.customore.ore.OreDefinition;
 import com.customore.ore.OreTracker;
+import com.customore.siege.guard.CastleGuardService;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -94,6 +95,7 @@ public final class SiegeService {
     private final SiegeCoreBeaconService beacons;
     private final SiegeBossBarService bossBars;
     private SiegeRaidFlagService raidFlagService;
+    private CastleGuardService castleGuardService;
     private final Map<UUID, SiegeCore> cores = new ConcurrentHashMap<>();
     /** worldName:x:y:z → core id — packet-safe castle core lookups */
     private final Map<String, UUID> coreBlockIndex = new ConcurrentHashMap<>();
@@ -135,6 +137,10 @@ public final class SiegeService {
 
     public void setRaidFlagService(SiegeRaidFlagService raidFlagService) {
         this.raidFlagService = raidFlagService;
+    }
+
+    public void setCastleGuardService(CastleGuardService castleGuardService) {
+        this.castleGuardService = castleGuardService;
     }
 
     /**
@@ -739,6 +745,9 @@ public final class SiegeService {
         if (location != null) {
             playDestructionSound(location);
         }
+        if (castleGuardService != null) {
+            castleGuardService.onCoreRemoved(core);
+        }
         save();
         return true;
     }
@@ -1287,6 +1296,9 @@ public final class SiegeService {
                     + ChatColor.WHITE + core.getTier().displayName() + ChatColor.GOLD + ".");
             SiegeFeedback.warn(raider, SiegeFeedback.line(SiegeFeedback.WARN, SiegeFeedback.bold("Raid started", SiegeFeedback.WARN), SiegeFeedback.dash(), SiegeFeedback.plain("breach the walls, then down the core.", SiegeFeedback.WARN)));
         }
+        if (castleGuardService != null) {
+            castleGuardService.onRaidStarted(core);
+        }
         save();
         return true;
     }
@@ -1322,6 +1334,9 @@ public final class SiegeService {
         highlights.clearChests(core.getId());
         if (raidFlagService != null) {
             raidFlagService.onRaidEnded(core);
+        }
+        if (castleGuardService != null) {
+            castleGuardService.onRaidCleared(core);
         }
         save();
     }

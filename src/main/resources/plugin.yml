@@ -9,6 +9,7 @@ depend:
 softdepend:
   - WorldEdit
   - FastAsyncWorldEdit
+  - Citizens
 commands:
   csi:
     description: Manage custom ores, blocks, and siege systems

@@ -92,7 +92,8 @@ public final class SiegeCommand {
                     "reinforce1_slab", "reinforce1_stairs", "guide",
                     "castle_gate", "gate", "gate_brace", "brace", "castle_gate_left", "castle_gate_right",
                     "boiling_oil", "oil",
-                    "binding_table", "binding", "binding_mark_station", "bind_station"
+                    "binding_table", "binding", "binding_mark_station", "bind_station",
+                    "hire_token", "hiretoken", "hire", "guard_token"
             ), args[2]);
         }
         if (args.length == 4 && args[1].equalsIgnoreCase("give")
@@ -407,6 +408,8 @@ public final class SiegeCommand {
             case "raid_war_banner", "war_banner", "warbanner" ->
                     siegeService.getItems().createRaidWarBanner();
             case "guide", "book" -> siegeService.getItems().createGuideBook();
+            case "hire_token", "hiretoken", "hire", "guard_token", "guardtoken" ->
+                    siegeService.getItems().createHireToken(1);
             case "castle_gate_left", "gate_left" -> siegeService.getItems().createCastleGateLeaf(true);
             case "castle_gate_right", "gate_right" -> siegeService.getItems().createCastleGateLeaf(false);
             case "reinforce", "protection" -> {

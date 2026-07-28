@@ -24,6 +24,9 @@ import com.customore.siege.SiegeLocale;
 import com.customore.siege.SiegeService;
 import com.customore.siege.SiegeStorage;
 import com.customore.siege.SiegeSupplyService;
+import com.customore.siege.guard.CastleGuardService;
+import com.customore.siege.guard.GuardListener;
+import com.customore.siege.guard.HireTokenListener;
 import com.customore.world.OreGenerator;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
@@ -49,6 +52,7 @@ public final class CustomOrePlugin extends JavaPlugin {
     private CoreMiningService coreMiningService;
     private SiegeRaidFlagService siegeRaidFlagService;
     private SiegeLocale siegeLocale;
+    private CastleGuardService castleGuardService;
 
     @Override
     public void onEnable() {
@@ -125,6 +129,9 @@ public final class CustomOrePlugin extends JavaPlugin {
         this.customRecipeService = new CustomRecipeService(this, siegeService);
         this.customRecipeService.start();
 
+        Bukkit.getPluginManager().registerEvents(new HireTokenListener(this), this);
+        tryHookCitizens();
+
         tryHookWorldEdit();
 
         OreCommand command = new OreCommand(this);
@@ -181,7 +188,29 @@ public final class CustomOrePlugin extends JavaPlugin {
         if (siegeSupplyService != null) {
             siegeSupplyService.stop();
         }
+        if (castleGuardService != null) {
+            castleGuardService.stop();
+        }
         getLogger().info("CustomOrePlugin disabled.");
+    }
+
+    /**
+     * Soft-depend: Castle Guards only load when Citizens is installed.
+     */
+    private void tryHookCitizens() {
+        if (getServer().getPluginManager().getPlugin("Citizens") == null) {
+            getLogger().info("Citizens not found — Castle Guards hire/spawn disabled.");
+            return;
+        }
+        try {
+            this.castleGuardService = new CastleGuardService(this, siegeService);
+            this.castleGuardService.start();
+            siegeService.setCastleGuardService(castleGuardService);
+            Bukkit.getPluginManager().registerEvents(new GuardListener(this, castleGuardService), this);
+        } catch (Throwable t) {
+            this.castleGuardService = null;
+            getLogger().warning("Citizens detected but Castle Guards failed to enable: " + t.getMessage());
+        }
     }
 
     /**
@@ -223,6 +252,10 @@ public final class CustomOrePlugin extends JavaPlugin {
         }
         if (siegeService != null) {
             siegeService.load();
+        }
+        if (castleGuardService != null) {
+            castleGuardService.stop();
+            castleGuardService.start();
         }
     }
 
@@ -288,6 +321,10 @@ public final class CustomOrePlugin extends JavaPlugin {
 
     public CoreMiningService getCoreMiningService() {
         return coreMiningService;
+    }
+
+    public CastleGuardService getCastleGuardService() {
+        return castleGuardService;
     }
 
     public java.io.File getPluginJarFile() {
