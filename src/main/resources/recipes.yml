@@ -69,3 +69,8 @@ recipes:
   # Raid flag: stick + any banner + rune (+ nether star T5)
   siege_gear_craft:
     enabled: true
+
+  # Shaped: 3 Iron + 2 Emerald + 1× Rune Seal + Paper → Hire Token (Castle Guard)
+  # III / ESE /  P
+  hire_token_craft:
+    enabled: true

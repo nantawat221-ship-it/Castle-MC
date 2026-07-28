@@ -245,6 +245,7 @@ progression:
     raid_flag_3: { min-rune: rune_glyph, min-core-tier: 3 }
     raid_flag_4: { min-rune: elder_rune, min-core-tier: 4 }
     raid_flag_5: { min-rune: elder_rune, min-core-tier: 4 }
+    hire_token: { min-rune: rune_seal, min-core-tier: 2 }
   loot:
     downed:
       1: { item: rune_shard, amount: 1 }
@@ -368,6 +369,33 @@ siege-items:
     material: PAPER
     custom-model-data: 5008
     display-name: "&bRepair Magic Wand"
+  hire_token:
+    material: PAPER
+    custom-model-data: 5200
+    display-name: "&eHire Token"
+
+# Castle Defense Guards (Citizens soft-depend) — defend-only v1
+guards:
+  enabled: true
+  max-hp: 40
+  aggro-range: 16
+  melee-damage: 4.0
+  ranged-damage: 3.0
+  attack-cooldown-ticks: 20
+  regen-per-second: 1.0
+  respawn-seconds: 60
+  raid-respawn-seconds: 120
+  stuck-ticks: 60
+  caps-by-tier:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  hire-token:
+    material: PAPER
+    custom-model-data: 5200
+    display-name: "&eHire Token"
 
 # Binding Mark Station: claim furniture — select reinforce tier, mark + 3x3 bind
 binding_table:

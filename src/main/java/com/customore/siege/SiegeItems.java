@@ -307,6 +307,33 @@ public final class SiegeItems {
         return item;
     }
 
+    /** Hire Token — place in own claim to spawn a Castle Guard (Citizens soft-depend). */
+    public ItemStack createHireToken(int amount) {
+        ItemStack item = new ItemStack(config.getHireTokenMaterial(), Math.max(1, amount));
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.setDisplayName(config.getHireTokenDisplayName());
+            meta.setLore(List.of(
+                    ChatColor.GRAY + "Hire a claim-bound Castle Guard",
+                    ChatColor.YELLOW + "Place: " + ChatColor.WHITE + "Right-click in your claim",
+                    ChatColor.DARK_GRAY + "Requires Citizens · defend-only",
+                    ChatColor.DARK_AQUA + "Craft: " + ChatColor.WHITE
+                            + "3 iron + 2 emerald + 1× seal + paper"
+            ));
+            if (config.getHireTokenModelData() > 0) {
+                meta.setCustomModelData(config.getHireTokenModelData());
+            }
+            tag(meta.getPersistentDataContainer(), "token", "hire_token");
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public boolean isHireToken(ItemStack item) {
+        return readKind(item).filter("token"::equals).isPresent()
+                && readId(item).filter("hire_token"::equals).isPresent();
+    }
+
     public List<ItemStack> createManaGemItems(int amount) {
         return List.of(createManaGem(amount));
     }

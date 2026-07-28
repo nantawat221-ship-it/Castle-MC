@@ -212,6 +212,8 @@ public final class CustomRecipeService implements Listener {
                     new CatapultExplosiveCraftRecipe(plugin, siegeService);
             case SiegeGearCraftRecipes.ID, "siege-gear-craft", "siege_gear" ->
                     new SiegeGearCraftRecipes(plugin, siegeService);
+            case HireTokenCraftRecipe.ID, "hire-token-craft", "hire_token", "hire-token" ->
+                    new HireTokenCraftRecipe(plugin, siegeService);
             default -> null;
         };
     }
